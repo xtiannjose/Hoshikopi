@@ -73,7 +73,7 @@ The 2026-11-17 deep check ran differently: automatic checks first (tests, securi
 
 ## 5. Using the backlog
 
-- **Fix work is planned as roadmap batches** in [docs/07-ROADMAP.md](../07-ROADMAP.md). Each batch names its items: `DC-12` style ids for the deep check, `journeys:1` style ids for November.
+- **Fix work was planned as roadmap batches** in the build plan, now [docs/archive/PLAN.md](../archive/PLAN.md). Each batch names its items: `DC-12` style ids for the deep check, `journeys:1` style ids for November.
 - **For the deep check,** work batches 11.2 to 11.6 in order, one branch and pull request each, after the owner approves. Each row in [2026-11-17.md](2026-11-17.md) gives what goes wrong, where in the code, and the fix.
 - **For the November P3 items,** fix one only when a batch already touches that code.
 - **When a batch fixes an item,** say so in the batch's "Done" note in the roadmap.
@@ -98,6 +98,6 @@ The November checks ran against a production build on port 3300 and the seeded l
 
 ## Where to go next
 
-- What is left to do now: [docs/07-ROADMAP.md](../07-ROADMAP.md), section 0.
+- What is left to do now: [docs/ROADMAP.md](../ROADMAP.md).
 - Taking over the project: [docs/HANDOFF.md](../HANDOFF.md).
 - Every other document: the [docs map](../README.md).

@@ -1,9 +1,9 @@
 name: CI
 
 # The quality gates on every pull request and on main: lint, formatting,
-# types, Vitest (unit and database tests) and the production dependency
+# types, the docs checks, Vitest (unit and database tests) and the production dependency
 # audit. Playwright stays local for now: it builds and serves the app and
-# depends on the Manila clock (docs/07-ROADMAP.md, batch 7.11a).
+# depends on the Manila clock (docs/archive/PLAN.md, batch 7.11a).
 on:
   pull_request:
   push:
@@ -53,6 +53,8 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
+      # The docs checks of Hoshiflow, the owner's workflow kit (docs/workflow/checks/).
+      - run: npm run check:docs
       # Renders every prerendered page, so a page that fails to build or a
       # server/client boundary mistake fails here, not on Vercel (audit
       # DC-02). It runs before the tests, against a freshly migrated and

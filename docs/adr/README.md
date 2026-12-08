@@ -9,12 +9,12 @@
 
 "Architecture" here just means how the project is put together: the tools it uses, the rules it follows and the limits it keeps. An ADR holds one decision of that kind. It says what was decided, what else was considered, and what follows from the choice.
 
-Write an ADR when you make a choice that someone could later wonder about or want to undo. Examples: picking a tool, setting a limit, or changing a rule that other parts of the project rely on. A decision made while building a batch (see the [roadmap](../07-ROADMAP.md) section 3) gets its ADR in that batch.
+Write an ADR when you make a choice that someone could later wonder about or want to undo. Examples: picking a tool, setting a limit, or changing a rule that other parts of the project rely on. A decision made during a piece of work gets its ADR in the same pull request (`docs/workflow/WORKFLOW.md` section 4, step 7).
 
-Two rules from [`CLAUDE.md`](../../CLAUDE.md) apply:
+Two rules from `docs/workflow/WORKFLOW.md` section 4, step 7 apply:
 
 - **Check this folder before reopening a decision.** The answer may already be written down.
-- **Contradicting an ADR needs a new ADR.** Do not quietly work against one. If a decision must change, write a new ADR that says so. A small later change that keeps the decision stands as a dated "Update" at the bottom of the same note, as ADRs 0003, 0005 and 0015 do.
+- **The owner makes each decision, and each change to one.** A change is a new ADR, and the old one's `status` becomes `Replaced by ADR-<NNNN>`; nothing else in an old ADR is edited. The dated "Update" sections at the bottom of ADRs 0003, 0005 and 0015 were the rule until 2026-12-08 and stay as history; from then on a change is a new ADR (the owner's choice when Hoshikopi took Hoshiflow, the owner's workflow kit).
 
 An old ADR is a record of what was decided at the time. Never rewrite its Context, Decision or Consequences to hide history.
 
@@ -50,12 +50,12 @@ ADRs 0001 to 0010 were written in planning. ADRs 0011 to 0015 followed during th
 
    ```
    ---
-   status: accepted
+   status: Active
    date: 2026-11-17
    ---
    ```
 
-   Use the date of the decision, written as year, month, day. Every ADR so far has the status `accepted`.
+   Use the date of the decision, written as year, month, day. `status` is `Active`, or `Replaced by ADR-<NNNN>` once a newer ADR replaces it; the docs checks (`docs/workflow/checks/`) fail on any other value. The template is `docs/workflow/templates/decision.md`. Cite a new ADR as `ADR-0016`; the older text's "ADR 0006" style stays as written.
 
 4. **Write the title** as a short sentence that states the decision (`# Money is stored and computed as integer centavos`). Directly under it, add the plain-words block:
 

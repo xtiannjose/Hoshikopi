@@ -91,6 +91,6 @@ Mostly setup and paperwork, not code. Tick each one when it is.
 
 ## 6. Where to go next
 
-- What is scheduled now: the [roadmap](07-ROADMAP.md), section 0.
+- What is scheduled now: the [roadmap](ROADMAP.md).
 - The latest full check: [docs/audit/2026-11-18.md](audit/2026-11-18.md).
 - Every other document: the [docs map](README.md).

@@ -43,7 +43,7 @@ It is a portfolio project. The cafe, its address and its people are invented, an
 
 **Non-goals for the first release**: delivery, table reservations, more than one cafe, native mobile apps, real payments, ingredient stock tracking, a point-of-sale system, gift cards, third-party delivery apps.
 
-**Build status (2026-11-18).** Every Must and Should requirement below is built and live: Phases 0 to 12 of [the roadmap](07-ROADMAP.md). Two things run in a reduced form, because a service outside the project is not set up:
+**Build status (2026-11-18).** Every Must and Should requirement below is built and live: Phases 0 to 12 of [the build plan](archive/PLAN.md). Two things run in a reduced form, because a service outside the project is not set up:
 
 - **Online payments use the `fake` provider.** No PayMongo account exists. The PayMongo adapter is built and unit-tested, but has never run against PayMongo's test system.
 - **The demo sends no email.** Resend, the email service, has no verified domain.
@@ -59,7 +59,7 @@ This section lists the facts the whole project rests on: where the cafe is, when
 | What it is | A concept cafe for a portfolio; no real business | confirmed 2026-10-30 |
 | Market | Metro Manila, Philippines | confirmed 2026-10-30 |
 | Cafe location | One invented cafe in Kapitolyo, Pasig. The site shows the neighbourhood only, with no street or house number, and the map pin sits on a public spot, so the address can never lead anyone to a real home (research C-54) | invented |
-| Contact details | No phone number is shown; questions and large Orders go by email, to an address the owner controls; until the owner has a domain it is the reserved `hello@hoshikopi.example`, which receives no mail (roadmap section 4, batch 2.6). No social links until the owner runs real accounts (research C-54) | confirmed 2026-10-30 |
+| Contact details | No phone number is shown; questions and large Orders go by email, to an address the owner controls; until the owner has a domain it is the reserved `hello@hoshikopi.example`, which receives no mail (build plan `docs/archive/PLAN.md` section 4, batch 2.6). No social links until the owner runs real accounts (research C-54) | confirmed 2026-10-30 |
 | Room and menu photos | AI-generated concept images of one consistent room and menu, labelled "Concept image" (research C-43, [ADR 0012](adr/0012-concept-images-with-stand-ins.md)); stand-in panels until they are made (real photos are on hold, owner, 2026-11-07) | confirmed 2026-10-31 |
 | Look | The Night wireframe's layout; the Day palette (colour set) from 6:00 AM and the Night palette from 6:00 PM, Manila time; visitors can pin one (ADR 0010) | confirmed 2026-10-30 |
 | Locale and time | English (`lang="en"`, the language tag browsers read; numbers formatted as `en-PH`, Philippine English), Filipino-English voice; Manila time (`Asia/Manila`) | built (Phase 0) |
@@ -88,7 +88,7 @@ A persona is a made-up person who stands for a kind of real user. We check each 
 
 ## 4. Scope by release
 
-This section says what ships in which release. MVP means minimum viable product: the smallest complete version that works end to end. V1 means version 1: the first full release, which adds the features that make it pleasant. "Later" is not planned. Phase numbers point at [the roadmap](07-ROADMAP.md). Status on 2026-11-17: the MVP and V1 are both built; "Later" is untouched.
+This section says what ships in which release. MVP means minimum viable product: the smallest complete version that works end to end. V1 means version 1: the first full release, which adds the features that make it pleasant. "Later" is not planned. Phase numbers point at [the build plan](archive/PLAN.md). Status on 2026-11-17: the MVP and V1 are both built; "Later" is untouched.
 
 | Release | Contents |
 | --- | --- |
@@ -152,7 +152,7 @@ How a Customer chooses drinks, picks a time and places an Order.
 | --- | --- | --- |
 | ORD-01 | Add a Menu Item with chosen Options, quantity and a note to the Cart; identical choices merge into one Line | M |
 | ORD-02 | The Cart shows Lines, Options, Line totals and the Order total; edit quantity and Options; remove | M |
-| ORD-03 | Choose As Soon As Possible (shows Prep Time) or a Scheduled Pickup in a 15-minute Pickup Window later today, within Opening Hours and Special Hours; each window starts after now plus Prep Time and the last one ends at closing time; Orders are taken until Last Order (research C-09, audit D-7). Ordering for tomorrow is after V1 (roadmap section 13) | M |
+| ORD-03 | Choose As Soon As Possible (shows Prep Time) or a Scheduled Pickup in a 15-minute Pickup Window later today, within Opening Hours and Special Hours; each window starts after now plus Prep Time and the last one ends at closing time; Orders are taken until Last Order (research C-09, audit D-7). Ordering for tomorrow is after V1 (`docs/BACKLOG.md` F-2) | M |
 | ORD-04 | Pickup Windows that are full (Capacity) or past are not offered; the server re-checks Capacity when the Order is placed | M |
 | ORD-05 | Guest checkout is the main path: a name and a phone number or email; Members are prefilled. After a Guest's Order, offer an account to keep Stars (research C-15) | M |
 | ORD-06 | Prices, Price Deltas, Rewards and totals are recomputed on the server; client totals are never trusted | M |
@@ -267,12 +267,12 @@ This section lists what could go wrong or is still undecided, with the plan for 
 | Photos | Concept images are still to be generated (`docs/ASSETS.md`); real photos are on hold (owner, 2026-11-07) | Stand-in panels until then (ADR 0012) |
 | PayMongo account | PayMongo paused new sign-ups (November 2026), so there are no test keys and no account was ever set up | The demo stays on the `fake` provider (PAY-06, ADR 0003 update) |
 | Realtime | Bar Screen and status page need near-live updates on serverless hosting (hosting that runs code only when a request arrives, so it cannot hold a connection open) | Polling (asking the server again every few seconds) first; revisit Server-Sent Events (the server pushes changes down an open connection) if needed (`docs/03-ARCHITECTURE.md`) |
-| Email sender | Resend (the email service) is not set up: its test sender reaches only the owner's own address until a domain is verified | Resend is skipped until a domain exists; visitors sign in with Google (`docs/07-ROADMAP.md` section 4) |
+| Email sender | Resend (the email service) is not set up: its test sender reaches only the owner's own address until a domain is verified | Resend is skipped until a domain exists; visitors sign in with Google (`docs/archive/PLAN.md` section 4) |
 | Design direction | "Star coffee" could tip into a theme park | Direction chosen (ADR 0010) and built with native elements and CSS (ADR 0011) |
 | Becoming real | A real cafe would need a business, BIR receipts (the tax authority's official receipts), Internet Transactions Act duties, live PayMongo keys, real photos, the senior citizen and PWD discount (RA 9994, RA 10754, JMC 01-2022: 20% off plus VAT exemption, online orders included) a paid database plan with longer backups, Vercel Pro (Hobby is for non-commercial use; Pro adds finer cron and longer logs) and error monitoring (audit ops:19) | Out of scope; listed so nothing in the build blocks it. The discount needs an ADR beside ADR 0002 (VAT-exempt pricing) and real ID numbers, which a no-money concept should not collect (ADR 0006); the /cafe FAQ says how it would work at the counter |
 
 ## Where to go next
 
 - How the code meets these requirements: [docs/03-ARCHITECTURE.md](03-ARCHITECTURE.md).
-- What is built and what is next: [docs/07-ROADMAP.md](07-ROADMAP.md).
+- What is built: [docs/archive/PLAN.md](archive/PLAN.md); what is next: [docs/ROADMAP.md](ROADMAP.md).
 - Every other document: the [docs map](README.md).

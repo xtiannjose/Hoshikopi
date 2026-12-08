@@ -186,7 +186,7 @@ I built it with Claude Code as the coding agent, working batch by batch from tha
 
 ## What I would do next
 
-The [roadmap](07-ROADMAP.md) is the source of truth for what is scheduled. These are the things I would do beyond it:
+The [roadmap](ROADMAP.md) is the source of truth for what is scheduled. These are the things I would do beyond it:
 
 - **Real launch requirements:** business registration, BIR-compliant receipts, the Internet Transactions Act, live PayMongo keys, the senior citizen and PWD discount (20% plus VAT exemption), real photos and real staff.
 - **A verified email domain**, so the live demo can send sign-in links to any address, not only Google sign-in.

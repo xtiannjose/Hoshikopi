@@ -43,7 +43,7 @@ The live demo uses a few outside services. None is needed on your own computer: 
 | Neon (PostgreSQL, Singapore) | Hosts the database online | The demo database | Live | Docker Postgres (section 6) |
 | Vercel (Hobby) | Hosts and runs the website | Hosting the demo, Blob storage for photos, cron | Live | `npm run dev` and photos in `data/menu-photos/` |
 | PayMongo (test keys only) | A Philippine payment company | GCash, Maya and Card in Test Mode | None: PayMongo paused new sign-ups; the demo runs `fake` (ADR 0003) | The `fake` payment provider |
-| Resend | Sends emails | Sign-in links and order emails | Skipped until a domain exists (`docs/07-ROADMAP.md` section 4) | Emails written to the terminal and `data/mail/` |
+| Resend | Sends emails | Sign-in links and order emails | Skipped until a domain exists (`docs/archive/PLAN.md` section 4) | Emails written to the terminal and `data/mail/` |
 | Google Cloud OAuth client | Lets people sign in with their Google account | "Sign in with Google" | Live, Production only (section 9, step 7) | Email link sign-in only |
 
 Use accounts owned by the project, never a work account. Keep keys only in `.env.local` and the hosting dashboard.
@@ -95,7 +95,7 @@ These steps copy the project to your computer and install what it needs. Run the
 
 ## 4. Libraries
 
-A library is code written by others that the project installs from npm. `package.json` is the list, and [`docs/08-TOOLING.md`](08-TOOLING.md) section 4 says why each library is there. Add one only in the batch that needs it and record why in an ADR or that roadmap batch. PayMongo and Resend need no SDK (a library a company publishes for its service): both are plain `fetch` calls to their REST APIs.
+A library is code written by others that the project installs from npm. `package.json` is the list, and [`docs/08-TOOLING.md`](08-TOOLING.md) section 4 says why each library is there. A new library needs a decision (an ADR) and the owner's yes first (`docs/workflow/WORKFLOW.md` sections 1 and 6). PayMongo and Resend need no SDK (a library a company publishes for its service): both are plain `fetch` calls to their REST APIs.
 
 Keep `prisma` and `@prisma/client` on the same major version: npm's `latest` tag for `prisma` has run ahead of the client (on 2026-10-31 it was `8.0.0-rc.29` while the client was 7.10.1), so install the CLI with an exact version (`prisma@7.10.1`).
 
@@ -206,7 +206,7 @@ These are the commands you use day to day, defined in `package.json` (Phase 0). 
 | --- | --- |
 | `npm run dev` | Site at http://localhost:3000 |
 | `npm test` | Vitest once: unit and database tests against `hoshikopi_test` |
-| `npm run qa` | Lint, Prettier check, type check, unit tests, production build, `npm run audit` |
+| `npm run qa` | Lint, Prettier check, type check, the docs checks (`npm run check:docs`), unit tests, production build, `npm run audit` |
 | `npm run audit` | `npm audit --omit=dev`: fails on a high or critical advisory, except the few in `scripts/audit.mjs` that reach only the test runner (each with its reason, removed once fixed) |
 | `npm run test:e2e` | Resets and seeds `hoshikopi_e2e`, builds, serves on port 3100, runs Playwright with axe at 375 and 1280 px |
 | `npm run qa:full` | `qa` plus the browser tests (they build their own copy against `hoshikopi_e2e`) |
@@ -252,7 +252,7 @@ When asked to publish a batch:
 
 To set up on another computer, clone it (section 3).
 
-**CI** (continuous integration: checks GitHub runs on every change; `.github/workflows/ci.yml`, batch 7.11a) runs on every pull request and on `main`: lint, formatting, the type check, Vitest against a Postgres 17 service, a production build (`npm run build`, which renders every prerendered page, audit DC-02), and the dependency audit (`npm run audit`, high and critical only; see the table above). Playwright stays local (`npm run test:e2e`): it builds and serves the app and depends on the Manila clock.
+**CI** (continuous integration: checks GitHub runs on every change; `.github/workflows/ci.yml`, batch 7.11a) runs on every pull request and on `main`: lint, formatting, the type check, the docs checks, Vitest against a Postgres 17 service, a production build (`npm run build`, which renders every prerendered page, audit DC-02), and the dependency audit (`npm run audit`, high and critical only; see the table above). Playwright stays local (`npm run test:e2e`): it builds and serves the app and depends on the Manila clock.
 
 **Dependabot** (`.github/dependabot.yml`), a GitHub robot that keeps libraries up to date, opens grouped weekly pull requests for npm packages and the GitHub Actions. Review and merge them like any other.
 
@@ -290,7 +290,7 @@ Until then, the rules above hold: previews are for build checks only.
 1. **Neon**, through Vercel: in the Vercel project, **Storage**, connect a **Neon** database in Singapore (`ap-southeast-1`). The integration sets `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct, for migrations) in every environment, so there is nothing to copy. By hand instead: create a Neon project and set `DATABASE_URL` to the pooled URL (its host has `-pooler`) and `DIRECT_URL` to the direct one.
    - You should see `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in the Vercel project's environment variables.
    - Neon Free has a monthly compute allowance. Once it is used, Neon suspends the database until the next month and every dynamic page fails. The compute sleeps only after some idle minutes, so anything that queries all day keeps it awake: an open Bar Screen does (close it after service), and the Order page stops asking 3 hours past its Pickup Time. Check the usage in the Neon console now and then.
-2. **Resend** (skipped until a domain exists, `docs/07-ROADMAP.md` section 4): create an API key. Until a domain is verified, Resend's test sender delivers only to the Resend account's own address, so only that address would get sign-in emails. The seeded accounts use the Logs (step 5) and everyone else signs in with Google (step 7). Without a key, emails to real addresses on Vercel are dropped (their sign-in links never go to the logs).
+2. **Resend** (skipped until a domain exists, `docs/archive/PLAN.md` section 4): create an API key. Until a domain is verified, Resend's test sender delivers only to the Resend account's own address, so only that address would get sign-in emails. The seeded accounts use the Logs (step 5) and everyone else signs in with Google (step 7). Without a key, emails to real addresses on Vercel are dropped (their sign-in links never go to the logs).
 3. **Vercel**: import `xtiannjose/Hoshikopi` from GitHub. In **Project Settings**, set **Functions**, Function Region to Singapore (`sin1`), next to the database (the default, Washington `iad1`, adds a round trip to every query). Node.js 24.x comes from `package.json` (`"engines": { "node": "24.x" }`, audit ops:16), which Vercel follows over the **General**, Node.js Version setting. Then set these variables for Production and Preview (the database ones come from step 1):
 
    | Variable | Value |
