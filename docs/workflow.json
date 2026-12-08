@@ -1,0 +1,16 @@
+{
+  "notInRepo": {
+    "docs/07-ROADMAP.md": "the build plan until 2026-12-08, now docs/archive/PLAN.md",
+    "docs/01": "shorthand for docs/01-PRD.md in comments and docs ('docs/01 section 8')",
+    "docs/03": "shorthand for docs/03-ARCHITECTURE.md ('docs/03 section 7')",
+    "docs/04": "shorthand for docs/04-DATA-MODEL.md",
+    "docs/05": "shorthand for docs/05-DESIGN-SYSTEM.md",
+    "docs/06": "shorthand for docs/06-SETUP.md",
+    "docs/08": "shorthand for docs/08-TOOLING.md",
+    "docs/audit/2026-11-XX.md": "a placeholder name in a batch of the build plan, kept as written",
+    "docs/research": "where the research skill writes its notes (docs/08-TOOLING.md section 1); none written yet"
+  },
+  "linksSkip": {
+    "docs/audit": "audit records, written once: they quote paths and line numbers as they were on their date"
+  }
+}
