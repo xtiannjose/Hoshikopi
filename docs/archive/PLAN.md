@@ -1,9 +1,9 @@
-# Roadmap and build plan
+# Roadmap and build plan (archived)
 
-> **In plain words:** this is the build plan for Hoshikopi: the order the site was built in, what each piece delivered, where the project stands today and what comes next. Work is cut into phases (big stages) and batches (small pieces of work). Section 0 is the one to read first. Sections 5 to 12 are the history of every batch, kept as it was written.
+> **In plain words:** this was the build plan for Hoshikopi, `docs/07-ROADMAP.md` until 2026-12-08: the order the site was built in and what each phase and batch delivered. It is kept as it was written, as history. Where things stand now is `docs/ROADMAP.md`; the ideas of section 13 are rows in `docs/BACKLOG.md`; how a piece of work is done (sections 3 and 14) is `docs/workflow/WORKFLOW.md` with `docs/CONTEXT.md` (Hoshiflow, the owner's workflow kit).
 >
-> **Who should read it:** the owner and any project manager (sections 0 to 4 and 13), and a developer about to pick up a batch (also sections 3 and 14).
-> **Last checked:** 2026-11-17.
+> **Who should read it:** anyone who wants to know when and why something was built; a batch number such as 7.11a is found here.
+> **Last checked:** 2026-11-17; archived 2026-12-08.
 
 ## Contents
 
@@ -99,15 +99,15 @@ The phases in order, with the estimated time of each. **MVP** (minimum viable pr
 
 ## 2. Tech stack and where it is used
 
-One row per job the site needs done: the tool chosen for it, the phase where it first appears and where the choice is recorded. The ADR links go to the decision notes in [adr/](adr/README.md). The list under the table says what each tool does.
+One row per job the site needs done: the tool chosen for it, the phase where it first appears and where the choice is recorded. The ADR links go to the decision notes in [adr/](../adr/README.md). The list under the table says what each tool does.
 
 | Layer | Choice | Phase | Decision |
 | --- | --- | --- | --- |
-| App | Next.js 16 (App Router, Cache Components), React 19, TypeScript | 0 | [ADR 0001](adr/0001-modular-monolith-nextjs.md) |
-| Styling | Tailwind CSS 4, tokens in `globals.css`, native elements and CSS only | 0 | `docs/05-DESIGN-SYSTEM.md`, [ADR 0011](adr/0011-native-elements-and-css.md) |
-| Data | PostgreSQL with Prisma; Docker locally, Neon (Singapore) when hosted | 0, 5 | [ADR 0004](adr/0004-postgres-prisma-neon.md) |
-| Auth | Better Auth: email link, Google, Staff roles; our own Second Factor (TOTP) for Staff | 0, 4, 5 | [ADR 0005](adr/0005-better-auth-members-and-staff.md), [ADR 0014](adr/0014-staff-second-factor-in-identity.md) |
-| Payments | `PaymentProvider` interface; `fake` and PayMongo (Test Mode only) | 3 | [ADR 0003](adr/0003-payments-paymongo-test-mode.md) |
+| App | Next.js 16 (App Router, Cache Components), React 19, TypeScript | 0 | [ADR 0001](../adr/0001-modular-monolith-nextjs.md) |
+| Styling | Tailwind CSS 4, tokens in `globals.css`, native elements and CSS only | 0 | `docs/05-DESIGN-SYSTEM.md`, [ADR 0011](../adr/0011-native-elements-and-css.md) |
+| Data | PostgreSQL with Prisma; Docker locally, Neon (Singapore) when hosted | 0, 5 | [ADR 0004](../adr/0004-postgres-prisma-neon.md) |
+| Auth | Better Auth: email link, Google, Staff roles; our own Second Factor (TOTP) for Staff | 0, 4, 5 | [ADR 0005](../adr/0005-better-auth-members-and-staff.md), [ADR 0014](../adr/0014-staff-second-factor-in-identity.md) |
+| Payments | `PaymentProvider` interface; `fake` and PayMongo (Test Mode only) | 3 | [ADR 0003](../adr/0003-payments-paymongo-test-mode.md) |
 | Email | Resend (terminal output until a key exists) | 2 | Roadmap batch 2.6 |
 | Hosting | Vercel Hobby (deploys from GitHub), Vercel Blob for photos | 5 | Decided in batch 5.4 |
 | Tests | Vitest (real test database), Playwright with axe, Lighthouse | 0 | `docs/03-ARCHITECTURE.md` section 15 |
@@ -139,8 +139,8 @@ Some choices were left open by the original plan. When one came up during a batc
 
 | When | Decision | Outcome | Recorded in |
 | --- | --- | --- | --- |
-| Batch 1.1 | Build approach for the chosen direction (ADR 0010): Sample A (native and CSS) or Sample B (library parts) | Sample A, without building samples (2026-10-31) | [ADR 0011](adr/0011-native-elements-and-css.md) |
-| Batch 1.2 | Menu photos: stock, own photos or AI-generated, and their labelling | AI-generated concept images, stand-ins until they are made (2026-10-31) | [ADR 0012](adr/0012-concept-images-with-stand-ins.md); `docs/ASSETS.md` |
+| Batch 1.1 | Build approach for the chosen direction (ADR 0010): Sample A (native and CSS) or Sample B (library parts) | Sample A, without building samples (2026-10-31) | [ADR 0011](../adr/0011-native-elements-and-css.md) |
+| Batch 1.2 | Menu photos: stock, own photos or AI-generated, and their labelling | AI-generated concept images, stand-ins until they are made (2026-10-31) | [ADR 0012](../adr/0012-concept-images-with-stand-ins.md); `docs/ASSETS.md` |
 | Batch 2.1 | Capacity and Prep Time defaults | 12 drinks and 8 food Lines per window; 4 minutes plus 1.5 per drink | Seed data; `docs/04-DATA-MODEL.md` section 5; `docs/03-ARCHITECTURE.md` section 9 |
 | Batch 2.6 | Email sender domain (`MAIL_FROM`) and the footer's contact address | Resend's test sender and `hello@hoshikopi.example` until the owner has a domain | `docs/06-SETUP.md` section 5; batch 2.6; PRD section 2 |
 | Batch 3.1 | PayMongo account, or `fake` for the MVP | `fake`; no account (2026-10-31) | ADR 0003 |
@@ -210,13 +210,13 @@ Goal: a beautiful, fast menu and cafe page that a Manager can edit.
 - [x] **1.1 Design direction.** **Done 2026-10-31** (without the two samples).
   <details><summary>How it was done</summary>
 
-  the owner asked for the site to be built straight through, so Sample A (native elements and CSS) was recorded as the approach ([ADR 0011](adr/0011-native-elements-and-css.md)); Sample B can still be asked for.
+  the owner asked for the site to be built straight through, so Sample A (native elements and CSS) was recorded as the approach ([ADR 0011](../adr/0011-native-elements-and-css.md)); Sample B can still be asked for.
 
   </details>
 - [x] **1.2 Photos and assets.** Menu photo decision (ADR); `docs/ASSETS.md`; stand-in photos for the seeded menu, each with alt text; 4 to 6 AI-generated room photos of one consistent room, captioned "Concept image" (PRD section 2). **Done 2026-10-31** (as slots).
   <details><summary>How it was done</summary>
 
-  no image generator was available, so menu and room pictures are AI-generated concept images still to make, with stand-in panels until then ([ADR 0012](adr/0012-concept-images-with-stand-ins.md)); every seeded Menu Item has alt text and `docs/ASSETS.md` lists each slot with its prompt.
+  no image generator was available, so menu and room pictures are AI-generated concept images still to make, with stand-in panels until then ([ADR 0012](../adr/0012-concept-images-with-stand-ins.md)); every seeded Menu Item has alt text and `docs/ASSETS.md` lists each slot with its prompt.
 
   </details>
 - [x] **1.3 Menu pages.** `/menu` by Category, `/menu/item/[slug]` with Option Groups shown (not yet orderable), badges including Barista Pick, Sold Out and Hidden (MENU-01 to MENU-04); the allergen line (MENU-07); the pickup and Dine-in line (INFO-06); Menu Item share cards (INFO-09); prerendered with the `menu` cache tag. **Done 2026-10-31**.
@@ -735,12 +735,12 @@ Starts after Phase 7. Requirement IDs are added to the PRD when each batch start
 
 ### Phase 9: Portfolio review and case study (0.5 week)
 
-**In plain words:** this phase wrote up the project: measured results in [`docs/METRICS.md`](METRICS.md), the case study in [`docs/CASE-STUDY.md`](CASE-STUDY.md) with screenshots, and a final review with an accessibility statement and a demo script.
+**In plain words:** this phase wrote up the project: measured results in [`docs/METRICS.md`](../METRICS.md), the case study in [`docs/CASE-STUDY.md`](../CASE-STUDY.md) with screenshots, and a final review with an accessibility statement and a demo script.
 
 - [x] **9.1 Measure.** The success metrics in PRD section 8, written up with numbers.
   <details><summary>How it was done</summary>
 
-  - Done 2026-11-14 in [`docs/METRICS.md`](METRICS.md): a throttled phone orders and pays in 8.7 to 9.1 s (target 60, now a test)
+  - Done 2026-11-14 in [`docs/METRICS.md`](../METRICS.md): a throttled phone orders and pays in 8.7 to 9.1 s (target 60, now a test)
   - Lighthouse mobile medians Home 89, `/menu` 91, a Menu Item 91, accessibility 100 (local build; Home 1 point short, live numbers to take at pagespeed.web.dev since the API quota refused)
   - 0 axe violations
   - 7 of 7 rule mutations caught, after the one miss (Preparing straight to Picked Up) got a test.
@@ -749,7 +749,7 @@ Starts after Phase 7. Requirement IDs are added to the PRD when each batch start
 - [x] **9.2 Case study.** `docs/CASE-STUDY.md`: the problem, the decisions (ADRs), screenshots, what I would do next. **Done 2026-11-14**.
   <details><summary>How it was done</summary>
 
-  [`docs/CASE-STUDY.md`](CASE-STUDY.md) with seven screenshots in `docs/screenshots/` (Home in both palettes at 1280 px; the menu, a Menu Item, checkout and an Order page at 375 px; the Bar Screen), taken from a local production build with reduced motion.
+  [`docs/CASE-STUDY.md`](../CASE-STUDY.md) with seven screenshots in `docs/screenshots/` (Home in both palettes at 1280 px; the menu, a Menu Item, checkout and an Order page at 375 px; the Bar Screen), taken from a local production build with reduced motion.
 
   </details>
 - [x] **9.3 Final review.** Code review, accessibility statement, README screenshots, demo script rehearsed. **Done 2026-11-14**.
@@ -766,7 +766,7 @@ Starts after Phase 7. Requirement IDs are added to the PRD when each batch start
 
 **In plain words:** this phase cleared the rest of the audit backlog in 21 small batches, from accessibility and checkout copy to database rules, caching, motion, tests and docs. All 21 are done (2026-11-17).
 
-The 125 open P2 items from the audit, ranked on 2026-11-14 into 21 small batches. Each batch's items, with the problem and the fix, are in the Next batches table of [`docs/audit/2026-11-13.md`](audit/2026-11-13.md). Work them in order, one branch and pull request each; the owner can reorder them.
+The 125 open P2 items from the audit, ranked on 2026-11-14 into 21 small batches. Each batch's items, with the problem and the fix, are in the Next batches table of [`docs/audit/2026-11-13.md`](../audit/2026-11-13.md). Work them in order, one branch and pull request each; the owner can reorder them.
 
 - [x] **10.1 Accessibility statement gaps.** **Done 2026-11-14**.
   <details><summary>How it was done</summary>
@@ -900,7 +900,7 @@ The 125 open P2 items from the audit, ranked on 2026-11-14 into 21 small batches
 
 ### Phase 11: Handoff and the 2026-11-17 deep check
 
-On 2026-11-17 the whole app was checked again (security, QA and code review, six areas): no P0, 2 P1, 29 P2 and 15 P3. Each finding, in plain words with its fix, is in [`docs/audit/2026-11-17.md`](audit/2026-11-17.md) under the `DC-` numbers below. 11.1 makes the docs ready to hand over; 11.2 to 11.6 are the fixes, in order of risk. The 43 open November P3 items join the batch that already touches the same code, and 11.7 and 11.8 take the rest (owner, 2026-11-17). Each is one branch and pull request; the owner approves each before it starts.
+On 2026-11-17 the whole app was checked again (security, QA and code review, six areas): no P0, 2 P1, 29 P2 and 15 P3. Each finding, in plain words with its fix, is in [`docs/audit/2026-11-17.md`](../audit/2026-11-17.md) under the `DC-` numbers below. 11.1 makes the docs ready to hand over; 11.2 to 11.6 are the fixes, in order of risk. The 43 open November P3 items join the batch that already touches the same code, and 11.7 and 11.8 take the rest (owner, 2026-11-17). Each is one branch and pull request; the owner approves each before it starts.
 
 - [x] **11.1 Handoff docs.** **Done 2026-11-17**.
   <details><summary>How it was done</summary>
@@ -1098,7 +1098,7 @@ On 2026-11-17 the whole app was checked again (security, QA and code review, six
 
 ### Phase 13: The 2026-11-18 deep check
 
-**In plain words:** a second deep check after Phase 12 found no P0 or P1, 2 P2 and 7 P3 items ([docs/audit/2026-11-18.md](audit/2026-11-18.md)). The owner asked to fix them all (2026-11-18). One small pull request each.
+**In plain words:** a second deep check after Phase 12 found no P0 or P1, 2 P2 and 7 P3 items ([docs/audit/2026-11-18.md](../audit/2026-11-18.md)). The owner asked to fix them all (2026-11-18). One small pull request each.
 
 - [x] **13.1 A limit on guest Carts** (CK-01). Adding or changing a Cart Line: 60 per 15 minutes per IP, and at most 30 Lines in a Cart. **Done 2026-11-18** (tests first).
   <details><summary>How it was done</summary>
@@ -1137,7 +1137,7 @@ On 2026-11-17 the whole app was checked again (security, QA and code review, six
   - `docs/06-SETUP.md` section 9 has the steps to give previews their own database; on hold by the owner (2026-11-18), since the live site is itself the demo
 
   </details>
-- [x] **13.5 Launch readiness.** Requested 2026-11-18: how far Hoshikopi is from a real launch, kept for future planning. **Done 2026-11-18:** [docs/LAUNCH-READINESS.md](LAUNCH-READINESS.md), a scorecard, the tests a real launch needs, the setup and legal work before real money, and a suggested order.
+- [x] **13.5 Launch readiness.** Requested 2026-11-18: how far Hoshikopi is from a real launch, kept for future planning. **Done 2026-11-18:** [docs/LAUNCH-READINESS.md](../LAUNCH-READINESS.md), a scorecard, the tests a real launch needs, the setup and legal work before real money, and a suggested order.
 
 ### Phase 14: An unslop pass (2026-11-23)
 
@@ -1186,7 +1186,7 @@ Possible features:
 - Loyalty tiers.
 - Table QR ordering.
 
-Real launch requirements (Hoshikopi is a concept, so none of these is built). The full checklist, with the testing a real launch needs and a suggested order, is [docs/LAUNCH-READINESS.md](LAUNCH-READINESS.md):
+Real launch requirements (Hoshikopi is a concept, so none of these is built). The full checklist, with the testing a real launch needs and a suggested order, is [docs/LAUNCH-READINESS.md](../LAUNCH-READINESS.md):
 
 - Business registration.
 - BIR receipts (official receipts from the Philippine tax office).

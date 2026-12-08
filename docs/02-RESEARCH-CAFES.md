@@ -323,7 +323,7 @@ The pattern behind the gaps: the planning docs treat `/cafe` as hours plus "abou
 | C-42 | `docs/03-ARCHITECTURE.md` section 4, `/` row | Add the visit block (address, today's hours, directions) and the two actions to Home's contents |
 | C-42 | `docs/05-DESIGN-SYSTEM.md` section 6 | New Visit block component; a Home section order: hero with the room, first-time picks, printed menu, the space, next Event, latest Post, visit block |
 | C-43 | `docs/01-PRD.md` section 5.1, INFO-01 | Add "photos and a short description of the space" |
-| C-43 | `docs/07-ROADMAP.md` batch 1.2; `docs/05-DESIGN-SYSTEM.md` section 8 | The photo decision and `docs/ASSETS.md` cover room photos as well as menu photos; imagery guidance for the room (evening light, window seats, empty or hands only) |
+| C-43 | `docs/archive/PLAN.md` batch 1.2; `docs/05-DESIGN-SYSTEM.md` section 8 | The photo decision and `docs/ASSETS.md` cover room photos as well as menu photos; imagery guidance for the room (evening light, window seats, empty or hands only) |
 | C-43 | `docs/04-DATA-MODEL.md` section 3, Cafe | New `cafe_photos` (`id`, `url`, `alt`, `sort`), or static files if the Manager never edits them |
 | C-44 | `docs/01-PRD.md` INFO-01 and STAFF-05 | Visit facts on the cafe page; Managers edit them |
 | C-44 | `docs/04-DATA-MODEL.md` section 3, Cafe | New `amenities` table (`key` PK, `value` bool null, `note` text, `sort`) with keys such as `wifi`, `outlets`, `pets`, `smoking`, `step_free_entrance`, `accessible_restroom`, `parking`; or fixed columns on `cafe_settings` |
@@ -332,19 +332,19 @@ The pattern behind the gaps: the planning docs treat `/cafe` as hours plus "abou
 | C-44 | `GLOSSARY.md`, Cafe and content | Proposed word Amenity |
 | C-45 | `docs/01-PRD.md` section 5.1; `docs/05-DESIGN-SYSTEM.md` section 8 | A requirement that `/cafe`, the menu and the Order page explain pickup and walk-in dine-in; the sentence goes into the copy rules; proposed word Dine-in |
 | C-46 | `docs/04-DATA-MODEL.md` section 3, `menu_items` | A field that picks Home's featured Menu Items (`featured_sort` int null, or a `signature` badge); the architecture already promises "featured Menu Items" with no field behind it; proposed word Signature |
-| C-47 | `docs/04-DATA-MODEL.md` section 3, `menu_items`; `docs/07-ROADMAP.md` batch 6.3 | `available_until` date null that hides the Menu Item after the date; built with Promos |
-| C-48 | `docs/01-PRD.md` INFO-01; `docs/07-ROADMAP.md` batch 1.4 | Spell out "about the cafe": origin story, founder note, team, coffee source, each labelled as invented |
+| C-47 | `docs/04-DATA-MODEL.md` section 3, `menu_items`; `docs/archive/PLAN.md` batch 6.3 | `available_until` date null that hides the Menu Item after the date; built with Promos |
+| C-48 | `docs/01-PRD.md` INFO-01; `docs/archive/PLAN.md` batch 1.4 | Spell out "about the cafe": origin story, founder note, team, coffee source, each labelled as invented |
 | C-49 | `docs/01-PRD.md` section 5.1 | New INFO-04: share cards on every public page |
 | C-49 | `docs/03-ARCHITECTURE.md` section 14 | How share images are made (a file per route, or generated from the Menu Item photo) and cached; read the metadata guide in `node_modules/next/dist/docs/` first |
-| C-49 | `docs/07-ROADMAP.md` batches 1.3, 1.4 and 5.1 | Share cards in each public page's scope |
+| C-49 | `docs/archive/PLAN.md` batches 1.3, 1.4 and 5.1 | Share cards in each public page's scope |
 | C-50 | `docs/01-PRD.md` INFO-02 | Add the amenity, smoking, reservation and photo properties |
-| C-51 | `docs/01-PRD.md` INFO-01; `docs/07-ROADMAP.md` batch 1.4 | A visit FAQ on `/cafe` built from the visit facts |
+| C-51 | `docs/01-PRD.md` INFO-01; `docs/archive/PLAN.md` batch 1.4 | A visit FAQ on `/cafe` built from the visit facts |
 | C-52 | `docs/04-DATA-MODEL.md` section 3, Content; `docs/01-PRD.md` EVT-01; `GLOSSARY.md` Event | A `recurring_events` table (`title`, `weekday`, `starts_at`, `ends_at`, `note`, `is_published`) or a weekday rule on `events`; an S requirement; proposed word Recurring Event |
 | C-53 | `docs/01-PRD.md` sections 5.2 and 5.5 | New S requirement for an Inquiry, linked from ORD-12 and the Events page |
 | C-53 | `docs/04-DATA-MODEL.md` section 3, Content; `docs/03-ARCHITECTURE.md` section 4 | An `inquiries` table (`kind`, name, contact, date, guests, message, `status`); routes such as `/cafe/inquire` and `/manage/inquiries`; rate limits and the privacy notice cover it |
-| C-53 | `docs/07-ROADMAP.md` section 11; `GLOSSARY.md` | A Phase 6 batch; proposed word Inquiry |
+| C-53 | `docs/archive/PLAN.md` section 11; `GLOSSARY.md` | A Phase 6 batch; proposed word Inquiry |
 | C-54 | `docs/01-PRD.md` section 2; `docs/05-DESIGN-SYSTEM.md` section 6 | A new Assumptions row: the phone shown as invented text, not a `tel:` link; email only on the owner's domain; no social links until real accounts exist. The footer follows it. Fits ADR 0006 as written, so no new ADR |
-| C-55 | `docs/03-ARCHITECTURE.md` section 4; `docs/05-DESIGN-SYSTEM.md` section 6, Concept Notice; `docs/07-ROADMAP.md` batches 0.6 and 9.2 | A new prerendered route (for example `/concept`); the Concept Notice links to it; the case study link is added in 9.2 |
+| C-55 | `docs/03-ARCHITECTURE.md` section 4; `docs/05-DESIGN-SYSTEM.md` section 6, Concept Notice; `docs/archive/PLAN.md` batches 0.6 and 9.2 | A new prerendered route (for example `/concept`); the Concept Notice links to it; the case study link is added in 9.2 |
 
 Proposed glossary words (not yet defined; add to `GLOSSARY.md` before any code uses them):
 

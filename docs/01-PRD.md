@@ -43,7 +43,7 @@ It is a portfolio project. The cafe, its address and its people are invented, an
 
 **Non-goals for the first release**: delivery, table reservations, more than one cafe, native mobile apps, real payments, ingredient stock tracking, a point-of-sale system, gift cards, third-party delivery apps.
 
-**Build status (2026-11-18).** Every Must and Should requirement below is built and live: Phases 0 to 12 of [the roadmap](07-ROADMAP.md). Two things run in a reduced form, because a service outside the project is not set up:
+**Build status (2026-11-18).** Every Must and Should requirement below is built and live: Phases 0 to 12 of [the build plan](archive/PLAN.md). Two things run in a reduced form, because a service outside the project is not set up:
 
 - **Online payments use the `fake` provider.** No PayMongo account exists. The PayMongo adapter is built and unit-tested, but has never run against PayMongo's test system.
 - **The demo sends no email.** Resend, the email service, has no verified domain.
@@ -88,7 +88,7 @@ A persona is a made-up person who stands for a kind of real user. We check each 
 
 ## 4. Scope by release
 
-This section says what ships in which release. MVP means minimum viable product: the smallest complete version that works end to end. V1 means version 1: the first full release, which adds the features that make it pleasant. "Later" is not planned. Phase numbers point at [the roadmap](07-ROADMAP.md). Status on 2026-11-17: the MVP and V1 are both built; "Later" is untouched.
+This section says what ships in which release. MVP means minimum viable product: the smallest complete version that works end to end. V1 means version 1: the first full release, which adds the features that make it pleasant. "Later" is not planned. Phase numbers point at [the build plan](archive/PLAN.md). Status on 2026-11-17: the MVP and V1 are both built; "Later" is untouched.
 
 | Release | Contents |
 | --- | --- |
@@ -267,12 +267,12 @@ This section lists what could go wrong or is still undecided, with the plan for 
 | Photos | Concept images are still to be generated (`docs/ASSETS.md`); real photos are on hold (owner, 2026-11-07) | Stand-in panels until then (ADR 0012) |
 | PayMongo account | PayMongo paused new sign-ups (November 2026), so there are no test keys and no account was ever set up | The demo stays on the `fake` provider (PAY-06, ADR 0003 update) |
 | Realtime | Bar Screen and status page need near-live updates on serverless hosting (hosting that runs code only when a request arrives, so it cannot hold a connection open) | Polling (asking the server again every few seconds) first; revisit Server-Sent Events (the server pushes changes down an open connection) if needed (`docs/03-ARCHITECTURE.md`) |
-| Email sender | Resend (the email service) is not set up: its test sender reaches only the owner's own address until a domain is verified | Resend is skipped until a domain exists; visitors sign in with Google (`docs/07-ROADMAP.md` section 4) |
+| Email sender | Resend (the email service) is not set up: its test sender reaches only the owner's own address until a domain is verified | Resend is skipped until a domain exists; visitors sign in with Google (`docs/archive/PLAN.md` section 4) |
 | Design direction | "Star coffee" could tip into a theme park | Direction chosen (ADR 0010) and built with native elements and CSS (ADR 0011) |
 | Becoming real | A real cafe would need a business, BIR receipts (the tax authority's official receipts), Internet Transactions Act duties, live PayMongo keys, real photos, the senior citizen and PWD discount (RA 9994, RA 10754, JMC 01-2022: 20% off plus VAT exemption, online orders included) a paid database plan with longer backups, Vercel Pro (Hobby is for non-commercial use; Pro adds finer cron and longer logs) and error monitoring (audit ops:19) | Out of scope; listed so nothing in the build blocks it. The discount needs an ADR beside ADR 0002 (VAT-exempt pricing) and real ID numbers, which a no-money concept should not collect (ADR 0006); the /cafe FAQ says how it would work at the counter |
 
 ## Where to go next
 
 - How the code meets these requirements: [docs/03-ARCHITECTURE.md](03-ARCHITECTURE.md).
-- What is built and what is next: [docs/07-ROADMAP.md](07-ROADMAP.md).
+- What is built: [docs/archive/PLAN.md](archive/PLAN.md); what is next: [docs/ROADMAP.md](ROADMAP.md).
 - Every other document: the [docs map](README.md).

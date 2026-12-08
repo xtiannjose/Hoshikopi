@@ -30,7 +30,7 @@ Hoshikopi is a concept cafe and the website that runs it. The site does two jobs
 | --- | --- |
 | Live site | https://hoshikopi.vercel.app |
 | Code | https://github.com/xtiannjose/Hoshikopi |
-| State on 2026-11-18 | Everything planned is built and live: Phases 0 to 12 of the [roadmap](07-ROADMAP.md). New features are on hold. |
+| State on 2026-11-18 | Everything planned is built and live: Phases 0 to 12 of the [build plan](archive/PLAN.md). New features are on hold. |
 
 The site uses fixed words for its parts, such as Menu Item, Pickup Time, Order Code and Star. Each one is defined in the [Glossary](../GLOSSARY.md), and this page capitalises them the same way.
 
@@ -283,7 +283,7 @@ The deep check found no serious problem and 46 smaller ones (0 P0, 2 P1, 29 P2, 
 
 ### 9.3 After V1, and becoming real
 
-Ideas, not scheduled ([roadmap](07-ROADMAP.md) section 13):
+Ideas, not scheduled ([backlog](BACKLOG.md)):
 
 - an installable app with push notifications;
 - ordering for tomorrow;
@@ -323,7 +323,7 @@ New to coding? Start with the coding words in the [docs map](README.md#4-coding-
    - an Order's status changes only through `transition()`;
    - payment state comes only from verified webhooks.
 3. [docs/03-ARCHITECTURE.md](03-ARCHITECTURE.md): how the modules fit together.
-4. [docs/07-ROADMAP.md](07-ROADMAP.md), section 0: what to work on next.
+4. [docs/ROADMAP.md](ROADMAP.md): what to work on next.
 
 **The checks:**
 
@@ -344,5 +344,5 @@ Stop every server you start; the ports are in [docs/08-TOOLING.md](08-TOOLING.md
 ## Where to go next
 
 - Running the cafe day to day: [docs/STAFF-GUIDE.md](STAFF-GUIDE.md).
-- What to work on next: [docs/07-ROADMAP.md](07-ROADMAP.md), section 0.
+- What to work on next: [docs/ROADMAP.md](ROADMAP.md).
 - Any other document: the [docs map](README.md).

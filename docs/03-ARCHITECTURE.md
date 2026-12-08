@@ -64,7 +64,7 @@ The website is one program hosted on Vercel. It talks to a few outside services:
 | Route handler | An address that answers with data or a file instead of a page |
 | Cron | A timer that calls the site on a schedule (section 12) |
 
-Search, analytics and error tracking are added only when a phase needs them ([`docs/07-ROADMAP.md`](07-ROADMAP.md)). Today the demo runs the `fake` provider in place of PayMongo (ADR 0003 update) and sends no email through Resend until a domain exists (`docs/07-ROADMAP.md` section 4).
+Search, analytics and error tracking are added only when a phase needs them ([`docs/ROADMAP.md`](ROADMAP.md)). Today the demo runs the `fake` provider in place of PayMongo (ADR 0003 update) and sends no email through Resend until a domain exists (`docs/archive/PLAN.md` section 4).
 
 ## 3. Module map
 

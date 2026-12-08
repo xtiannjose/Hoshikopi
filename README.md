@@ -29,7 +29,7 @@ The look follows the cafe's clock: cream paper by day, night sky from 6 PM Manil
 | --- | --- | --- |
 | Curious, a reviewer or a recruiter | [Case study](docs/CASE-STUDY.md) | [Demo script](docs/DEMO-SCRIPT.md), then try the [live site](https://hoshikopi.vercel.app) |
 | Working at the cafe (Barista, Manager) | [Staff guide](docs/STAFF-GUIDE.md) | [Glossary](GLOSSARY.md), for any word that is unclear |
-| Taking over the project | [Handoff guide](docs/HANDOFF.md) | [Roadmap](docs/07-ROADMAP.md), section 0 |
+| Taking over the project | [Handoff guide](docs/HANDOFF.md) | [Roadmap](docs/ROADMAP.md) |
 | New to coding, changing the code | [Docs map](docs/README.md), "Coding words" | [Setup](docs/06-SETUP.md) |
 | A developer | [Setup](docs/06-SETUP.md) | [CLAUDE.md](CLAUDE.md), then [Architecture](docs/03-ARCHITECTURE.md) |
 
@@ -43,7 +43,7 @@ It is live at https://hoshikopi.vercel.app. Vercel hosts the site and Neon hosts
 | 11 | The handoff docs, and fixes for every finding of a second full check (pull requests #111 to #120) | Done 2026-11-17 |
 | 12 | The owner's requests: headers that stay at the top, photos for Events and Posts, the staff menu with a List and Photos switch, Adjust Stars with the Member's Star Card | Done 2026-11-18 (#121 to #128) |
 
-New features beyond these are on hold. For where things stand on any day, see the [roadmap](docs/07-ROADMAP.md), section 0.
+New features beyond these are on hold. For where things stand on any day, see the [roadmap](docs/ROADMAP.md).
 
 ## What it is built with
 

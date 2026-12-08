@@ -21,7 +21,7 @@ Find the line that fits you and read its documents in order. You do not need the
 | --- | --- |
 | **Know what Hoshikopi is** (anyone, a recruiter, a reviewer) | 1. [README](../README.md) 2. [Case study](CASE-STUDY.md) 3. [Demo script](DEMO-SCRIPT.md), then try the [live site](https://hoshikopi.vercel.app) |
 | **Run the cafe on the site** (a Barista or the Manager) | 1. [Staff guide](STAFF-GUIDE.md) 2. [Glossary](../GLOSSARY.md), for any word that is unclear |
-| **Take over the project** (a new owner or project manager) | 1. [Handoff guide](HANDOFF.md) 2. [Roadmap](07-ROADMAP.md), section 0 3. [Audit index](audit/README.md) |
+| **Take over the project** (a new owner or project manager) | 1. [Handoff guide](HANDOFF.md) 2. [Roadmap](ROADMAP.md) 3. [Audit index](audit/README.md) |
 | **Run it as a real cafe** (an owner planning a launch) | 1. [Launch readiness](LAUNCH-READINESS.md) 2. [Handoff guide](HANDOFF.md) 3. [Setup](06-SETUP.md), section 9 |
 | **Change the code, new to coding** | 1. [Coding words](#4-coding-words-you-will-meet), below 2. [Setup](06-SETUP.md), to run the site on your computer 3. [Glossary](../GLOSSARY.md) 4. [Architecture](03-ARCHITECTURE.md), sections 1 to 3 5. [Tooling](08-TOOLING.md) |
 | **Change the code, already a developer** | 1. [Setup](06-SETUP.md) 2. [CLAUDE.md](../CLAUDE.md), the project's rules 3. [Architecture](03-ARCHITECTURE.md) 4. [Data model](04-DATA-MODEL.md) 5. [Decisions (ADRs)](adr/README.md) |
@@ -43,7 +43,9 @@ Short takes under 10 minutes to read, medium 10 to 30, long more than 30. You ra
 | [Data model](04-DATA-MODEL.md) | Every database table and the rules its data follows | Developer | Medium |
 | [Design system](05-DESIGN-SYSTEM.md) | The look: colours, type, components, motion, accessibility | Designer, developer | Long |
 | [Setup](06-SETUP.md) | Running the site on a computer, every setting, the live site, backups | Developer, owner | Medium |
-| [Roadmap](07-ROADMAP.md) | The plan: every phase and batch, what is done, what is next | Everyone | Long |
+| [Roadmap](ROADMAP.md) | Where things stand and what is next | Everyone | Short |
+| [Backlog](BACKLOG.md) | Ideas and deferred work, each with an ID | Everyone | Short |
+| [Build plan](archive/PLAN.md) | The history: every phase and batch as built, until 2026-12-08 | Everyone | Long |
 | [Launch readiness](LAUNCH-READINESS.md) | How far it is from a real cafe: a scorecard, the tests a launch needs, the setup and legal work, a suggested order | Owner, project manager | Short |
 | [Tooling](08-TOOLING.md) | Which tool fits which job, ports, the two computers | Developer | Short |
 | [Assets](ASSETS.md) | Every font and image, where it came from, its licence | Designer, developer | Short |
