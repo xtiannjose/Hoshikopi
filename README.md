@@ -31,7 +31,7 @@ The look follows the cafe's clock: cream paper by day, night sky from 6 PM Manil
 | Working at the cafe (Barista, Manager) | [Staff guide](docs/STAFF-GUIDE.md) | [Glossary](GLOSSARY.md), for any word that is unclear |
 | Taking over the project | [Handoff guide](docs/HANDOFF.md) | [Roadmap](docs/ROADMAP.md) |
 | New to coding, changing the code | [Docs map](docs/README.md), "Coding words" | [Setup](docs/06-SETUP.md) |
-| A developer | [Setup](docs/06-SETUP.md) | [CLAUDE.md](CLAUDE.md), then [Architecture](docs/03-ARCHITECTURE.md) |
+| A developer | [Setup](docs/06-SETUP.md) | [docs/CONTEXT.md](docs/CONTEXT.md), then [Architecture](docs/03-ARCHITECTURE.md) |
 
 ## Where it stands
 

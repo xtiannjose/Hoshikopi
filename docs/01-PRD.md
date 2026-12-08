@@ -59,7 +59,7 @@ This section lists the facts the whole project rests on: where the cafe is, when
 | What it is | A concept cafe for a portfolio; no real business | confirmed 2026-10-30 |
 | Market | Metro Manila, Philippines | confirmed 2026-10-30 |
 | Cafe location | One invented cafe in Kapitolyo, Pasig. The site shows the neighbourhood only, with no street or house number, and the map pin sits on a public spot, so the address can never lead anyone to a real home (research C-54) | invented |
-| Contact details | No phone number is shown; questions and large Orders go by email, to an address the owner controls; until the owner has a domain it is the reserved `hello@hoshikopi.example`, which receives no mail (roadmap section 4, batch 2.6). No social links until the owner runs real accounts (research C-54) | confirmed 2026-10-30 |
+| Contact details | No phone number is shown; questions and large Orders go by email, to an address the owner controls; until the owner has a domain it is the reserved `hello@hoshikopi.example`, which receives no mail (build plan `docs/archive/PLAN.md` section 4, batch 2.6). No social links until the owner runs real accounts (research C-54) | confirmed 2026-10-30 |
 | Room and menu photos | AI-generated concept images of one consistent room and menu, labelled "Concept image" (research C-43, [ADR 0012](adr/0012-concept-images-with-stand-ins.md)); stand-in panels until they are made (real photos are on hold, owner, 2026-11-07) | confirmed 2026-10-31 |
 | Look | The Night wireframe's layout; the Day palette (colour set) from 6:00 AM and the Night palette from 6:00 PM, Manila time; visitors can pin one (ADR 0010) | confirmed 2026-10-30 |
 | Locale and time | English (`lang="en"`, the language tag browsers read; numbers formatted as `en-PH`, Philippine English), Filipino-English voice; Manila time (`Asia/Manila`) | built (Phase 0) |
@@ -152,7 +152,7 @@ How a Customer chooses drinks, picks a time and places an Order.
 | --- | --- | --- |
 | ORD-01 | Add a Menu Item with chosen Options, quantity and a note to the Cart; identical choices merge into one Line | M |
 | ORD-02 | The Cart shows Lines, Options, Line totals and the Order total; edit quantity and Options; remove | M |
-| ORD-03 | Choose As Soon As Possible (shows Prep Time) or a Scheduled Pickup in a 15-minute Pickup Window later today, within Opening Hours and Special Hours; each window starts after now plus Prep Time and the last one ends at closing time; Orders are taken until Last Order (research C-09, audit D-7). Ordering for tomorrow is after V1 (roadmap section 13) | M |
+| ORD-03 | Choose As Soon As Possible (shows Prep Time) or a Scheduled Pickup in a 15-minute Pickup Window later today, within Opening Hours and Special Hours; each window starts after now plus Prep Time and the last one ends at closing time; Orders are taken until Last Order (research C-09, audit D-7). Ordering for tomorrow is after V1 (`docs/BACKLOG.md` F-2) | M |
 | ORD-04 | Pickup Windows that are full (Capacity) or past are not offered; the server re-checks Capacity when the Order is placed | M |
 | ORD-05 | Guest checkout is the main path: a name and a phone number or email; Members are prefilled. After a Guest's Order, offer an account to keep Stars (research C-15) | M |
 | ORD-06 | Prices, Price Deltas, Rewards and totals are recomputed on the server; client totals are never trusted | M |

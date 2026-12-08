@@ -86,7 +86,7 @@ The site lives at https://hoshikopi.vercel.app. It has no domain of its own yet.
 | **Neon** | The database (PostgreSQL), where every Order, Star, Menu Item and account lives | Free plan, Singapore (`ap-southeast-1`), connected through the Vercel project's **Storage** tab | A **monthly compute allowance**: once used, Neon stops the database until the next month and every page that reads data fails. **6 hours** of history for restoring. |
 | **Google Cloud** | "Continue with Google" sign-in | An OAuth client (Google's sign-in key) in a Google Cloud project "Hoshikopi", live since 2026-11-07, Production only | Preview deployments cannot use it, because their addresses change |
 | **Resend** | Sending email (sign-in links, Order emails) | **Not set up.** It waits until the project has a domain. | Without it the live site sends no email. Visitors sign in with Google. |
-| **PayMongo** | Real Test Mode checkout for GCash, Maya and card | **Not set up.** PayMongo paused new sign-ups; the live site uses `fake`. | The steps to switch it on are in roadmap batch 3.4 |
+| **PayMongo** | Real Test Mode checkout for GCash, Maya and card | **Not set up.** PayMongo paused new sign-ups; the live site uses `fake`. | The steps to switch it on are in batch 3.4 of the build plan (`docs/archive/PLAN.md`; `docs/BACKLOG.md` T-4) |
 
 Vercel Hobby and Neon Free are free plans. Nothing in the code or configuration uses a paid service.
 
@@ -272,7 +272,7 @@ Done by the owner on 2026-11-18:
 - Vercel's `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` for Production only, and the Singapore function region;
 - a second Manager account;
 - the second PC brought up to date;
-- 19 menu photos uploaded on the live site (the first live upload, roadmap batch 5.4).
+- 19 menu photos uploaded on the live site (the first live upload, batch 5.4 of the build plan).
 
 ### 9.2 The 2026-11-17 deep check and the November polish: done
 
@@ -317,7 +317,7 @@ Every document, with a reading path for each kind of reader, is in the [docs map
 New to coding? Start with the coding words in the [docs map](README.md#4-coding-words-you-will-meet). Then read in this order:
 
 1. [docs/06-SETUP.md](06-SETUP.md): get it running. You need Node.js 22.12 or newer, npm, Git and Docker Desktop. The local database runs in Docker on port 5434. Every outside account is optional: each has a local stand-in, so the whole site runs with no sign-ups.
-2. [CLAUDE.md](../CLAUDE.md): the rules the code cannot tell you. For example:
+2. [docs/CONTEXT.md](CONTEXT.md), section 7: the rules the code cannot tell you (how the work is done: [docs/workflow/WORKFLOW.md](workflow/WORKFLOW.md)). For example:
    - money is whole centavos (PHP 165.00 is `16500`), so it never rounds wrong;
    - the server works out every price;
    - an Order's status changes only through `transition()`;
@@ -329,7 +329,7 @@ New to coding? Start with the coding words in the [docs map](README.md#4-coding-
 
 | Command | What it runs | When |
 | --- | --- | --- |
-| `npm run qa` | Lint, Prettier check, type check, the Vitest unit and database tests, a production build, and the dependency audit | Before every pull request |
+| `npm run qa` | Lint, Prettier check, type check, the docs checks, the Vitest unit and database tests, a production build, and the dependency audit | Before every pull request |
 | `npm run qa:full` | `qa`, then the Playwright browser tests at phone and desktop width, with accessibility checks (they use port 3100 and the `hoshikopi_e2e` database) | Before any pull request that changes what people see |
 
 Both need the Docker database and a `.env.test` file ([docs/06-SETUP.md](06-SETUP.md) section 3). The browser tests refuse to start after 10 PM Manila time, because the demo's last order (11:15 PM) or midnight would break them mid-run. Run them in the day, or after midnight.

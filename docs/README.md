@@ -24,7 +24,7 @@ Find the line that fits you and read its documents in order. You do not need the
 | **Take over the project** (a new owner or project manager) | 1. [Handoff guide](HANDOFF.md) 2. [Roadmap](ROADMAP.md) 3. [Audit index](audit/README.md) |
 | **Run it as a real cafe** (an owner planning a launch) | 1. [Launch readiness](LAUNCH-READINESS.md) 2. [Handoff guide](HANDOFF.md) 3. [Setup](06-SETUP.md), section 9 |
 | **Change the code, new to coding** | 1. [Coding words](#4-coding-words-you-will-meet), below 2. [Setup](06-SETUP.md), to run the site on your computer 3. [Glossary](../GLOSSARY.md) 4. [Architecture](03-ARCHITECTURE.md), sections 1 to 3 5. [Tooling](08-TOOLING.md) |
-| **Change the code, already a developer** | 1. [Setup](06-SETUP.md) 2. [CLAUDE.md](../CLAUDE.md), the project's rules 3. [Architecture](03-ARCHITECTURE.md) 4. [Data model](04-DATA-MODEL.md) 5. [Decisions (ADRs)](adr/README.md) |
+| **Change the code, already a developer** | 1. [Setup](06-SETUP.md) 2. [Project context](CONTEXT.md), the project's rules 3. [Architecture](03-ARCHITECTURE.md) 4. [Data model](04-DATA-MODEL.md) 5. [Decisions (ADRs)](adr/README.md) |
 | **Change how it looks** | 1. [Design system](05-DESIGN-SYSTEM.md) 2. [Assets](ASSETS.md), for fonts and images |
 
 ## 2. Every document
@@ -44,6 +44,8 @@ Short takes under 10 minutes to read, medium 10 to 30, long more than 30. You ra
 | [Design system](05-DESIGN-SYSTEM.md) | The look: colours, type, components, motion, accessibility | Designer, developer | Long |
 | [Setup](06-SETUP.md) | Running the site on a computer, every setting, the live site, backups | Developer, owner | Medium |
 | [Roadmap](ROADMAP.md) | Where things stand and what is next | Everyone | Short |
+| [Project context](CONTEXT.md) | The project's rules, commands, hosting and gotchas, for developers and AI agents | Developers | Medium |
+| [How we work](workflow/WORKFLOW.md) | The way of working shared by the owner's projects (from Hoshiflow, the owner's workflow kit) | Developers | Medium |
 | [Backlog](BACKLOG.md) | Ideas and deferred work, each with an ID | Everyone | Short |
 | [Build plan](archive/PLAN.md) | The history: every phase and batch as built, until 2026-12-08 | Everyone | Long |
 | [Launch readiness](LAUNCH-READINESS.md) | How far it is from a real cafe: a scorecard, the tests a launch needs, the setup and legal work, a suggested order | Owner, project manager | Short |

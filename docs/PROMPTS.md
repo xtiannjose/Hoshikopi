@@ -22,7 +22,7 @@ The ready prompts, group mode and the review steps are in `docs/workflow/PROMPTS
 Step 4 of "Reviewing a group" (`docs/workflow/PROMPTS.md`): every line a test file lost.
 
 ```bash
-git diff $base -- 'src/**/*.test.ts' 'src/**/*.test.tsx' 'tests/**/*.ts' | grep -E '^-\s*(expect|it\(|test\(|describe\()'
+git diff $base -- 'src/*.test.ts' 'src/*.test.tsx' 'tests/*.ts' | grep -E '^-\s*(expect|it\(|test\(|describe\()'
 ```
 
 Then the changed lines, searched for the usual AI mistakes. Each hit gets a look; many are fine:
