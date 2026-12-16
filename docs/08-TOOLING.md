@@ -3,7 +3,7 @@
 > **In plain words:** This document says which tool fits which job on Hoshikopi: the Claude Code skills, how to use helper agents, which ports the local servers use, why each library is installed, and the facts about the two computers the project is built on.
 >
 > **Who should read it:** a developer or AI assistant starting a session; anyone adding a library or checking which computer they are on.
-> **Last checked:** 2026-11-18.
+> **Last checked:** 2026-12-16.
 
 ## Contents
 
@@ -26,7 +26,7 @@ Claude Code is the AI coding assistant used to build Hoshikopi. A skill is a pac
 | Motion, the Star Card fill, View Transitions | `apple-design` | CSS first; reduced motion always |
 | Starting the app, screenshots at 375, 768, 1280 px | `run` | Look at it before calling a batch done |
 | A bug with an unknown cause | `diagnosing-bugs` | Reproduce, measure, then fix |
-| Before merging a batch | `code-review`, then `simplify` | `security-review` for auth, checkout, payments and webhooks |
+| The review pass, before a pull request opens | `code-review` on the branch, then `simplify` | Plus `security-review` for the changes `docs/workflow/WORKFLOW.md` section 4, step 13 lists |
 | A new domain word or a decision | `domain-modeling` | Updates [`GLOSSARY.md`](../GLOSSARY.md) or adds an ADR |
 | Researching a library or a rule | `research` | Writes to `docs/research/` with sources |
 | Stress-testing a plan with the owner | `grilling` | Before a phase with open questions |
@@ -36,12 +36,9 @@ Claude Code is the AI coding assistant used to build Hoshikopi. A skill is a pac
 
 ## 2. Subagents
 
-A subagent is a second Claude Code helper started for one task while the main session goes on. These rules keep helpers from getting in each other's way.
+A subagent is a second Claude Code helper started for one task while the main session goes on. The rules that keep helpers from getting in each other's way are in `CLAUDE.md`, "Agents".
 
-- At most 4 at once; give each a written brief (goal, files it may write, what not to touch, what to return).
-- Two agents never write the same file.
-- Good uses: independent research, a read-only code or security review, a keyboard-only accessibility check against a production build on its own port.
-- Read what an agent wrote before relying on it; its summary is a claim, not proof.
+Good uses: independent research, a read-only code or security review, a keyboard-only accessibility check against a production build on its own port.
 
 ## 3. Ports and servers
 
@@ -104,9 +101,9 @@ Start of a session:
 
 > Read docs/ROADMAP.md, its Now block, and take the next piece of work it names, following `docs/workflow/WORKFLOW.md` and `docs/CONTEXT.md`. (More ready prompts: `docs/workflow/PROMPTS.md`.)
 
-Before a merge:
+Before a pull request opens:
 
-> Run code-review and security-review on this branch, fix what is confirmed, run qa:full, then summarise what changed for me in plain words.
+> Run the review pass on this branch (docs/workflow/WORKFLOW.md section 4, step 13), fix what is confirmed, run qa:full, then summarise what changed for me in plain words.
 
 ## Where to go next
 

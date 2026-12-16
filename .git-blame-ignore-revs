@@ -1,0 +1,4 @@
+# Commits that only reformat code, one full hash per line, each with a
+# comment naming it (docs/workflow/WORKFLOW.md section 4, step 5). GitHub's
+# blame view skips them; locally, run once:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs

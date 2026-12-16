@@ -3,7 +3,7 @@
 > **In plain words:** Hoshikopi is a finished portfolio website for a concept cafe. This page is where a new owner or project manager starts. It covers what the site is, the services it runs on, who holds the keys, what to check now and then, what to do when something breaks, and what is left. No real money ever moves through it, and every invented detail is labelled.
 >
 > **Who should read it:** a new owner or project manager, first. A developer reads it before [docs/06-SETUP.md](06-SETUP.md).
-> **Last checked:** 2026-11-18.
+> **Last checked:** 2026-12-16.
 
 ## Contents
 
@@ -107,7 +107,7 @@ A secret is a value that works like a password. Secrets live in two places only,
 | --- | --- |
 | The Vercel project: **Settings**, **Environment Variables** | The live site's values |
 | A developer's computer: `.env.local` and `.env.test` | Their own local values. Git ignores these files. |
-| Git | Only [.env.example](../.env.example): every name, with empty values |
+| Git | Only [.env.example](../.env.example): the name of every setting the site needs, with empty values. The others, for the tests, the seed and Neon's integration, are listed in [docs/06-SETUP.md](06-SETUP.md) section 5 |
 
 After changing any variable in Vercel, redeploy (Vercel **Deployments**, the latest Production deployment, **Redeploy**), because a running site keeps the values it started with.
 
@@ -224,10 +224,7 @@ On the live site this is `fake` money.
 
 **Likely cause:** a bad merge.
 
-1. In Vercel **Deployments**, open the menu of the last good Production deployment.
-2. Choose **Instant Rollback**.
-
-A rollback changes the code only; the database keeps every migration. **Never roll back past a deployment whose migration removed or renamed something.** Fix forward with a new pull request instead.
+Put the last good version back on the live site, undo the change in the code, then make that undo live. The three steps, and when going back past a database change is safe, are in [docs/06-SETUP.md, "Rolling back"](06-SETUP.md#rolling-back).
 
 ### Data was deleted or changed by mistake
 
@@ -316,7 +313,7 @@ Every document, with a reading path for each kind of reader, is in the [docs map
 
 New to coding? Start with the coding words in the [docs map](README.md#4-coding-words-you-will-meet). Then read in this order:
 
-1. [docs/06-SETUP.md](06-SETUP.md): get it running. You need Node.js 22.12 or newer, npm, Git and Docker Desktop. The local database runs in Docker on port 5434. Every outside account is optional: each has a local stand-in, so the whole site runs with no sign-ups.
+1. [docs/06-SETUP.md](06-SETUP.md): get it running. You need Node.js 24, npm, Git and Docker Desktop. The local database runs in Docker on port 5434. Every outside account is optional: each has a local stand-in, so the whole site runs with no sign-ups.
 2. [docs/CONTEXT.md](CONTEXT.md), section 7: the rules the code cannot tell you (how the work is done: [docs/workflow/WORKFLOW.md](workflow/WORKFLOW.md)). For example:
    - money is whole centavos (PHP 165.00 is `16500`), so it never rounds wrong;
    - the server works out every price;
@@ -329,7 +326,7 @@ New to coding? Start with the coding words in the [docs map](README.md#4-coding-
 
 | Command | What it runs | When |
 | --- | --- | --- |
-| `npm run qa` | Lint, Prettier check, type check, the docs checks, the Vitest unit and database tests, a production build, and the dependency audit | Before every pull request |
+| `npm run qa` | Lint, Prettier check, type check, the docs checks, the Vitest unit and database tests, a production build, and the dependency audit | Before every commit |
 | `npm run qa:full` | `qa`, then the Playwright browser tests at phone and desktop width, with accessibility checks (they use port 3104 and the `hoshikopi_e2e` database) | Before any pull request that changes what people see |
 
 Both need the Docker database and a `.env.test` file ([docs/06-SETUP.md](06-SETUP.md) section 3). The browser tests refuse to start after 10 PM Manila time, because the demo's last order (11:15 PM) or midnight would break them mid-run. Run them in the day, or after midnight.
