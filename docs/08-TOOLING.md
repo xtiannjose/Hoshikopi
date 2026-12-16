@@ -50,7 +50,7 @@ A port is a numbered door on the computer that a server listens on; `localhost:3
 | Port | Use |
 | --- | --- |
 | 3000 | `npm run dev` |
-| 3100 | Playwright (production build) |
+| 3104 | Playwright (production build). Not 3100: the owner's other projects serve their browser tests there, and a run here once tested another app |
 | 3300, 3400 | Ad-hoc production servers for reviews and Lighthouse runs; they serve `.next`, which `npm run test:e2e` rebuilds, so stop them before an e2e run |
 | 5434 | Docker Postgres (`hoshikopi-db`) |
 

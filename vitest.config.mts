@@ -25,5 +25,8 @@ export default defineConfig({
     globalSetup: ["tests/db/global-setup.ts"],
     // Database tests share one database, so run files one at a time.
     fileParallelism: false,
+    // On the slower of the owner's two PCs, a database test that places
+    // several Orders ran past Vitest's default 5 s in a full run (T-7).
+    testTimeout: 15_000,
   },
 });

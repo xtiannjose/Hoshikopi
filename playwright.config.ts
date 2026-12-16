@@ -3,10 +3,12 @@ import { defineConfig, devices } from "@playwright/test";
 import { E2E_MAIL_DIR } from "./tests/e2e/mail";
 import { NO_OUTSIDE_SERVICES } from "./tests/no-outside-services.mts";
 
-// Browser tests build and serve the app on port 3100 against the
+// Browser tests build and serve the app on port 3104 against the
 // hoshikopi_e2e database, migrated, reset and seeded first, at phone and
-// desktop width.
-const PORT = 3100;
+// desktop width. Not 3100: the owner's other projects serve their browser
+// tests there, and a run here once tested another app (docs/08-TOOLING.md
+// section 3).
+const PORT = 3104;
 const BASE_URL = `http://localhost:${PORT}`;
 const E2E_DATABASE_URL = (process.env.E2E_DATABASE_URL ??=
   "postgresql://postgres:dev@127.0.0.1:5434/hoshikopi_e2e");
