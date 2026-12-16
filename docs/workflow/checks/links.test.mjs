@@ -8,8 +8,8 @@ import { config, posix, root } from "./config.mjs";
 // pathRoots exists, so moving or merging a doc, deleting a file or updating a package cannot leave
 // a dead pointer behind; the installed source a spec cites as file and line included (WORKFLOW.md
 // section 1). A path counts when it starts with a root and a slash on its own, not inside a web
-// address or a longer path (node_modules/next/dist/docs/...). A folder name may hold a framework's
-// route syntax, such as (group), [slug] or [[...params]].
+// address or a longer path (the docs in example.org/docs/ or src/docs/). A folder name may hold a
+// framework's route syntax, such as (group), [slug] or [[...params]].
 const TEXT = /\.(md|mdx|ts|tsx|mts|mjs|cjs|js|json|ya?ml|css|php)$|^\.(gitignore|prettierignore|env\.example)$/;
 const LOCKFILES = new Set(["package-lock.json", "composer.lock", "pnpm-lock.yaml", "yarn.lock"]);
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
