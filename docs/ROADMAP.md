@@ -5,7 +5,7 @@ The one status file: where the project stands, what is open in what order, and w
 ## Now (2026-12-16)
 
 - **Done:** everything planned is built and live at https://hoshikopi.vercel.app: the MVP, V1, the November audit and Phases 7 to 14 (`docs/archive/PLAN.md`). On 2026-12-08 the project took Hoshiflow, the owner's workflow kit; on 2026-12-16 the first monthly check and docs check under it ran (below).
-- **Next:** the Delete my account browser test, which fails on a busy run (T-9; the live site works). New features stay on hold (owner).
+- **Next:** nothing in progress; T-8 (Node 26) and T-10 (browser-test flakes) wait for the owner's ask. New features stay on hold (owner).
 - **Waiting on the owner:** merging the check's other pull requests; ops:8, the seeded demo dates (the daily job also moves them forward since batch 10.18); rehearsing the demo out loud with `docs/DEMO-SCRIPT.md` and reading the case study's "How I worked" (batch 9.3's last check); on the live site, an Event or Post photo (12.3), longer Posts, and tasting notes and drink links in the Menu Items.
 - **On hold by the owner's choice:** real photos (2026-11-07), new features, and a PayMongo account (PayMongo paused sign-ups; ADR-0003, T-4).
 

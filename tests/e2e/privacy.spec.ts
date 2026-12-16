@@ -30,6 +30,9 @@ for (const palette of ["day", "night"] as const) {
 test("a Member saves details, downloads their data and deletes the account (ACC-03)", async ({
   page,
 }) => {
+  // The delete's redirect lands only once its response, which carries the
+  // whole Home page, has arrived: up to 20 s on a busy run (T-9).
+  test.slow();
   const email = `privacy-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@example.com`;
   await signIn(page, email, "/account");
   await page.getByLabel("Name for your orders").fill("Tita Lorna");
@@ -51,7 +54,7 @@ test("a Member saves details, downloads their data and deletes the account (ACC-
 
   await page.getByText("Delete my account", { exact: true }).click();
   await page.getByRole("button", { name: "Yes, delete my account" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/$/, { timeout: 30_000 });
   await page.goto("/account");
   await expect(page).toHaveURL(/\/sign-in/);
 });
