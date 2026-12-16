@@ -208,7 +208,7 @@ These are the commands you use day to day, defined in `package.json` (Phase 0). 
 | `npm test` | Vitest once: unit and database tests against `hoshikopi_test` |
 | `npm run qa` | Lint, Prettier check, type check, the docs checks (`npm run check:docs`), unit tests, production build, `npm run audit` |
 | `npm run audit` | `npm audit --omit=dev`: fails on a high or critical advisory, except the few in `scripts/audit.mjs` that reach only the test runner (each with its reason, removed once fixed) |
-| `npm run test:e2e` | Resets and seeds `hoshikopi_e2e`, builds, serves on port 3100, runs Playwright with axe at 375 and 1280 px |
+| `npm run test:e2e` | Resets and seeds `hoshikopi_e2e`, builds, serves on port 3104, runs Playwright with axe at 375 and 1280 px |
 | `npm run qa:full` | `qa` plus the browser tests (they build their own copy against `hoshikopi_e2e`) |
 | `npm run format` | Prettier writes every file it checks (Markdown is left alone) |
 | `npm run db:migrate` | Applies new migrations to the dev database (`prisma migrate dev`) |

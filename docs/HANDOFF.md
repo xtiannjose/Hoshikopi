@@ -330,7 +330,7 @@ New to coding? Start with the coding words in the [docs map](README.md#4-coding-
 | Command | What it runs | When |
 | --- | --- | --- |
 | `npm run qa` | Lint, Prettier check, type check, the docs checks, the Vitest unit and database tests, a production build, and the dependency audit | Before every pull request |
-| `npm run qa:full` | `qa`, then the Playwright browser tests at phone and desktop width, with accessibility checks (they use port 3100 and the `hoshikopi_e2e` database) | Before any pull request that changes what people see |
+| `npm run qa:full` | `qa`, then the Playwright browser tests at phone and desktop width, with accessibility checks (they use port 3104 and the `hoshikopi_e2e` database) | Before any pull request that changes what people see |
 
 Both need the Docker database and a `.env.test` file ([docs/06-SETUP.md](06-SETUP.md) section 3). The browser tests refuse to start after 10 PM Manila time, because the demo's last order (11:15 PM) or midnight would break them mid-run. Run them in the day, or after midnight.
 
