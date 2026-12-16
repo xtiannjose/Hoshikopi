@@ -3,7 +3,7 @@
 > **In plain words:** This guide gets Hoshikopi running on a computer, step by step, and explains how the live demo is deployed. You need no outside accounts to run it locally: each outside service has a local stand-in, so the whole site works with no sign-ups. Follow the sections in order the first time; each step says what you should see when it worked.
 >
 > **Who should read it:** a developer setting up a new computer; whoever looks after the live demo (deploys, backups, demo sign-in); an owner checking what each account is for.
-> **Last checked:** 2026-11-18.
+> **Last checked:** 2026-12-16.
 
 Update this guide when a step changes. Product words follow the [Glossary](../GLOSSARY.md).
 
@@ -25,7 +25,7 @@ Install these programs first. The "Check" column is a command that prints the ve
 
 | Tool | What it is for | Version | Check |
 | --- | --- | --- | --- |
-| Node.js | Runs the site's code on your computer | 22.12 or newer (this computer has 24) | `node -v` |
+| Node.js | Runs the site's code on your computer | 24, the version `engines` in `package.json` names and Vercel runs | `node -v` |
 | npm | Installs the libraries the site uses; comes with Node.js | 11 | `npm -v` (pnpm is not used) |
 | Git | Downloads the code and records changes | any recent | `git --version` |
 | Docker Desktop | Runs the local database inside a container (a small, isolated box on your computer) | any recent | `docker version` |
@@ -328,7 +328,17 @@ Until then, the rules above hold: previews are for build checks only.
 
 ### Migrations work with the previous build
 
-(audit ops:3) `prisma migrate deploy` runs before `next build`, so the new schema is live while the old code still serves, and it stays if the build fails or a deployment is rolled back. So add first: a new column must allow empty values or have a default. Drop or rename only in a later release, once no code reads the old name. And fix forward instead of rolling back past a migration.
+(audit ops:3) `prisma migrate deploy` runs before `next build`, so the new schema is live while the old code still serves, and it stays if the build fails or a deployment is rolled back. So add first: a new column must allow empty values or have a default. Drop or rename only in a later release, once no code reads the old name. Whether a rollback may pass a migration: "Rolling back", below.
+
+### Rolling back
+
+A merged change that broke the live site goes back in this order (`docs/workflow/WORKFLOW.md` section 4, step 9). Steps 1 and 3 are the owner's.
+
+1. **Roll back the host.** In the Vercel project, **Deployments**, open the menu of the last good Production deployment and choose **Instant Rollback**. You should see that deployment serve the site again. Since 2026-09-16, Vercel Hobby keeps only the 3 newest Production deployments once they are 30 days old, so an older good one may be gone; then fix forward instead.
+2. **Revert in git.** On a new branch, `git revert -m 1 <merge commit>`, then a pull request. You should see CI pass on it.
+3. **Promote the revert.** After a rollback, Vercel stops making new Production deployments live on their own. Once the revert's Production deployment is built, open its menu and choose **Promote**. You should see it marked Current.
+
+A rollback changes the code only; the database keeps every migration. Rolling back past a migration that only added something is safe, since the old code ignores what it added. Past one that dropped or renamed something, the old code breaks: fix forward with a new pull request instead.
 
 ### When something needs a person
 

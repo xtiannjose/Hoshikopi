@@ -3,7 +3,7 @@
 > **In plain words:** an ADR (architecture decision record) is a short note that records one important decision about how Hoshikopi is built, and why it was made. This folder holds all 15 of them. Read the table below to see every decision in one sentence, then open the note for the full reasoning.
 >
 > **Who should read it:** anyone who wants to know why the project works the way it does (the owner, a new developer, a reviewer), and anyone about to change something that an ADR covers.
-> **Last checked:** 2026-11-17.
+> **Last checked:** 2026-12-16.
 
 ## 1. What an ADR is, and when to write one
 
@@ -55,7 +55,7 @@ ADRs 0001 to 0010 were written in planning. ADRs 0011 to 0015 followed during th
    ---
    ```
 
-   Use the date of the decision, written as year, month, day. `status` is `Active`, or `Replaced by ADR-<NNNN>` once a newer ADR replaces it; the docs checks (`docs/workflow/checks/`) fail on any other value. The template is `docs/workflow/templates/decision.md`. Cite a new ADR as `ADR-0016`; the older text's "ADR 0006" style stays as written.
+   Use the date of the decision, written as year, month, day. `status` is `Active`, or `Replaced by ADR-<NNNN>` once a newer ADR replaces it; the docs checks (`docs/workflow/checks/`) fail on any other value. The template is `docs/workflow/templates/decision.md`. Cite a new ADR as `ADR-0016`. The files every session loads and the roadmap's first 20 lines cite every ADR that way (`ADR-0006`), because the docs check that flags a citation of a replaced decision reads only that form; elsewhere, the older text's "ADR 0006" style stays as written.
 
 4. **Write the title** as a short sentence that states the decision (`# Money is stored and computed as integer centavos`). Directly under it, add the plain-words block:
 
