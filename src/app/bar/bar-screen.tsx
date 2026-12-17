@@ -158,6 +158,14 @@ export function BarScreen({
   const router = useRouter();
   const mutedRef = useRef(false);
 
+  // The page renders again after this screen's own Sold out or Back on, and
+  // its stamp is what the panel now shows. Kept from the poll alone, the
+  // stamp stayed on the Sold out a poll saw, so the same mark made again on
+  // another device answered "same" (T-13).
+  useEffect(() => {
+    soldOutSeen.current = soldOut;
+  }, [soldOut]);
+
   useEffect(() => {
     try {
       const saved = localStorage.getItem(MUTE_KEY) === "1";

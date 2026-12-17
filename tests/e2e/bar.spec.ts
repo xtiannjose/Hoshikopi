@@ -241,6 +241,19 @@ test("a Barista with no authenticator marks Sold Out and back on the Bar Screen 
   );
   try {
     await signIn(page, email, "/bar");
+    // The test owns the Bar Screen's clock, so each poll below runs when it
+    // says: a poll between Sold out and Back on is what lost the next mark
+    // from another device (T-13).
+    await page.clock.install();
+    const first = page.waitForRequest(/\/api\/bar/);
+    await page.reload();
+    await first;
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
+    const poll = async () => {
+      const answered = page.waitForResponse(/\/api\/bar/);
+      await page.clock.runFor(3_000);
+      await (await answered).finished();
+    };
     await expect(page.getByRole("link", { name: "Sold out?" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Manage" })).toHaveCount(0);
     await page.locator("summary", { hasText: "Sold out today" }).click();
@@ -251,7 +264,7 @@ test("a Barista with no authenticator marks Sold Out and back on the Bar Screen 
       page.getByRole("button", { name: "Back on for Butter Croissant" })
     ).toBeVisible();
     await expect(page).toHaveURL(/\/bar/);
-    await expectNoAxeViolations(page);
+    await poll();
     await page
       .getByRole("button", { name: "Back on for Butter Croissant" })
       .click();
@@ -264,9 +277,13 @@ test("a Barista with no authenticator marks Sold Out and back on the Bar Screen 
       `UPDATE menu_items SET sold_out_on = (now() AT TIME ZONE 'Asia/Manila')::date
        WHERE slug = 'butter-croissant'`
     );
+    await poll();
     await expect(
       page.getByRole("button", { name: "Back on for Butter Croissant" })
     ).toBeVisible({ timeout: 10_000 });
+    // axe waits on timers, so it runs once the clock flows again.
+    await page.clock.resume();
+    await expectNoAxeViolations(page);
     const { rows } = await e2eQuery(
       "SELECT 1 FROM two_factors WHERE user_id = $1",
       [id]
