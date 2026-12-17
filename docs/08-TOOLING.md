@@ -36,7 +36,7 @@ Claude Code is the AI coding assistant used to build Hoshikopi. A skill is a pac
 
 ## 2. Subagents
 
-A subagent is a second Claude Code helper started for one task while the main session goes on. The rules that keep helpers from getting in each other's way are in `CLAUDE.md`, "Agents".
+A subagent is a second Claude Code helper started for one task while the main session goes on. The rules that keep helpers from getting in each other's way are in `docs/workflow/WORKFLOW.md` section 4, step 11 ("Subagents").
 
 Good uses: independent research, a read-only code or security review, a keyboard-only accessibility check against a production build on its own port.
 
