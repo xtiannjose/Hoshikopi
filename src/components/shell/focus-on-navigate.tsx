@@ -21,6 +21,12 @@ function focusHeading() {
   return true;
 }
 
+/** The path the document loaded with; client navigations never change it. */
+function loadedPath() {
+  const [entry] = performance.getEntriesByType("navigation");
+  return new URL(entry?.name ?? location.href).pathname;
+}
+
 /**
  * After a client navigation, focus the new page's h1, so the next Tab
  * starts in the new page. Next keeps the old page in the DOM with
@@ -32,9 +38,13 @@ export function FocusOnNavigate() {
   const pathname = usePathname();
   // The page it last ran for, not a "first run" flag: React runs effects
   // twice in development, so the flag let the second run focus the h1 on
-  // first load, before hydration (a hydration error on tabindex).
-  const last = useRef(pathname);
+  // first load, before hydration (a hydration error on tabindex). It starts
+  // at the page the document loaded, not the first render's pathname: this
+  // Suspense boundary can hydrate after a quick first navigation, which that
+  // pathname would take for the first load, leaving focus on <body> (T-10).
+  const last = useRef<string | null>(null);
   useEffect(() => {
+    last.current ??= loadedPath();
     if (last.current === pathname) return;
     last.current = pathname;
     focusHeading();
