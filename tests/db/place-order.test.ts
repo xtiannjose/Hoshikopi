@@ -550,6 +550,22 @@ describe("placeOrder: one Order per Cart (audit, 7.1)", () => {
 // Prisma counts a transaction's time from its start, so an Order queued
 // behind others on its window's lock ran out of the default 5 s (T-12).
 describe("placeOrder in a rush (T-12)", () => {
+  /** Another transaction holds the window's row for 6 s, from when this resolves. */
+  async function holdWindowFor6s(window: Date) {
+    let locked = () => {};
+    const holding = new Promise<void>((resolve) => (locked = resolve));
+    const released = db.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`SELECT 1 FROM pickup_window_usage WHERE window_start = ${window} FOR UPDATE`;
+        locked();
+        await new Promise((resolve) => setTimeout(resolve, 6_000));
+      },
+      { timeout: 20_000 }
+    );
+    await holding;
+    return { released };
+  }
+
   it("places an Order that waited 6 s behind another on its window's lock", async () => {
     const window = at("10:00");
     await db.pickupWindowUsage.create({
@@ -565,21 +581,37 @@ describe("placeOrder in a rush (T-12)", () => {
     const order = await input(hoshi, {
       pickup: { kind: "scheduled", windowStart: window },
     });
-    let locked = () => {};
-    const holding = new Promise<void>((resolve) => (locked = resolve));
-    const other = db.$transaction(
-      async (tx) => {
-        await tx.$queryRaw`SELECT 1 FROM pickup_window_usage WHERE window_start = ${window} FOR UPDATE`;
-        locked();
-        await new Promise((resolve) => setTimeout(resolve, 6_000));
-      },
-      { timeout: 20_000 }
-    );
-    await holding;
+    const { released } = await holdWindowFor6s(window);
     const started = performance.now();
-    const [placed] = await Promise.all([placeOrder(order), other]);
+    const [placed] = await Promise.all([placeOrder(order), released]);
 
     expect(performance.now() - started).toBeGreaterThan(5_000);
     expect(placed).toMatchObject({ ok: true, windowStart: window });
+  }, 20_000);
+
+  // An Order that Expires or is Cancelled gives its room back on the same
+  // row, so it waits in the same queue (the review of T-12).
+  it("gives an Order's room back after waiting 6 s behind another on its window's lock", async () => {
+    const hoshi = guest();
+    await addLatte(hoshi, 2);
+    const placed = await placeOrder(
+      await input(hoshi, { paymentMethod: "card" })
+    );
+    if (!placed.ok) throw new Error(placed.reason);
+    const window = placed.windowStart;
+    const { released } = await holdWindowFor6s(window);
+    const started = performance.now();
+    const [moved] = await Promise.all([
+      transition(placed.orderId, "expired", { kind: "system" }),
+      released,
+    ]);
+
+    expect(performance.now() - started).toBeGreaterThan(5_000);
+    expect(moved.ok).toBe(true);
+    expect(
+      await db.pickupWindowUsage.findUniqueOrThrow({
+        where: { windowStart: window },
+      })
+    ).toMatchObject({ drinks: 0 });
   }, 20_000);
 });

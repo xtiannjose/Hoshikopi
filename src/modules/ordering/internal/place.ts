@@ -373,11 +373,7 @@ export async function placeOrder(
         totalCents: order.totalCents,
         paymentMethod,
       };
-    },
-    // Prisma's default 5 s counts from the transaction's start, the wait
-    // for the Pickup Window's and the Order Code's locks included, so
-    // Orders queued behind others in a rush ran out of it (T-12).
-    { timeout: 15_000 }
+    }
   );
   if (!result.ok) return result;
   const { paymentMethod, ...placed } = result;

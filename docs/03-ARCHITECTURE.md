@@ -154,7 +154,7 @@ The Cart remembers what the Customer chose, never what it cost. The server works
 
 ## 6. Checkout and order placement
 
-Placing an Order is one transaction: every step below succeeds together, or nothing is saved. This stops two people taking the last place in a Pickup Window, and stops one tap placing two Orders. Several steps use a row lock (`SELECT ... FOR UPDATE`): the database makes any other request that wants the same row wait until this one finishes. The wait counts toward the transaction's time limit, so `placeOrder` allows 15 seconds instead of Prisma's default of 5: in a rush, Orders queued for one window ran out of time (T-12).
+Placing an Order is one transaction: every step below succeeds together, or nothing is saved. This stops two people taking the last place in a Pickup Window, and stops one tap placing two Orders. Several steps use a row lock (`SELECT ... FOR UPDATE`): the database makes any other request that wants the same row wait until this one finishes. The wait counts toward the transaction's time limit, so every transaction allows 15 seconds instead of Prisma's default of 5 (`src/lib/db.ts`): in a rush, Orders queued for one window, and the Cancels and Expiries that give its room back, ran out of time (T-12).
 
 `placeOrder(input)` runs in one transaction:
 
