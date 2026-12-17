@@ -308,6 +308,64 @@ describe("mergeGuestCart (sign-in, docs/03 section 5)", () => {
     ]);
     expect((await getCart(hoshi)).lines).toHaveLength(0);
   });
+
+  // Two browsers signing in as one Member at once both made the Member's
+  // Cart, and one failed on carts_member_id_key (T-11).
+  it("merges two Guest Carts into one Member signing in on both at once", async () => {
+    await db.user.create({
+      data: { id: "new-member", name: "Migs", email: "migs@example.com" },
+    });
+    await addLine(hoshi, latte("Oat milk", { quantity: 2 }));
+    await addLine(migs, latte("Oat milk", { quantity: 3 }));
+    await addLine(migs, latte("Whole milk"));
+    await Promise.all([
+      mergeGuestCart(hoshi, "new-member"),
+      mergeGuestCart(migs, "new-member"),
+    ]);
+    const cart = await getCart({ memberId: "new-member" });
+    expect(cart.lines.map((l) => l.quantity).sort((a, b) => a - b)).toEqual([
+      1, 5,
+    ]);
+    expect((await getCart(hoshi)).lines).toHaveLength(0);
+    expect((await getCart(migs)).lines).toHaveLength(0);
+  });
+
+  // While a merge waits for the Member's Cart, a tap on the Guest Cart can
+  // still land; the merge reads the Guest's Lines only after that wait, so
+  // the tap counts (T-11, found in the review).
+  it("counts a Guest's tap made while the merge waited for the Member's Cart", async () => {
+    await db.user.create({
+      data: { id: "new-member", name: "Migs", email: "migs@example.com" },
+    });
+    const member = { memberId: "new-member" };
+    await addLine(member, latte("Oat milk"));
+    await addLine(hoshi, latte("Oat milk", { quantity: 2 }));
+    const [line] = (await getCart(hoshi)).lines;
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const other = db.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`SELECT 1 FROM carts WHERE member_id = ${member.memberId} FOR UPDATE`;
+        await held;
+      },
+      { timeout: 20_000 }
+    );
+    const merging = mergeGuestCart(hoshi, member.memberId);
+    await expect
+      .poll(
+        async () =>
+          (
+            await db.$queryRaw<{ waiting: number }[]>`
+              SELECT count(*)::int AS waiting FROM pg_locks WHERE NOT granted`
+          )[0].waiting
+      )
+      .toBeGreaterThan(0);
+    await stepQuantity(hoshi, line.id, 1);
+    release();
+    await other;
+    await merging;
+    expect((await getCart(member)).lines.map((l) => l.quantity)).toEqual([4]);
+  });
 });
 
 // Abandoned guest Carts were kept for ever (audit ops:9).
