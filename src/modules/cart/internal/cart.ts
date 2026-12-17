@@ -344,10 +344,15 @@ export async function mergeGuestCart(
       include: { lines: true },
     });
     if (!from) return;
-    const to = await tx.cart.upsert({
+    // Two Guest Carts merging into one Member (two browsers signing in at
+    // once) take turns on the Member's Cart row too, so neither creates it
+    // twice nor moves a Line the other just moved (T-11).
+    const member = { memberId };
+    await ensureCart(member, tx);
+    await lockCart(member, tx);
+    const to = await tx.cart.findUniqueOrThrow({
       where: { memberId },
-      update: {},
-      create: { memberId },
+      select: { id: true },
     });
     for (const line of from.lines) {
       const existing = await tx.cartLine.findUnique({

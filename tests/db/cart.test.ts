@@ -308,6 +308,27 @@ describe("mergeGuestCart (sign-in, docs/03 section 5)", () => {
     ]);
     expect((await getCart(hoshi)).lines).toHaveLength(0);
   });
+
+  // Two browsers signing in as one Member at once both made the Member's
+  // Cart, and one failed on carts_member_id_key (T-11).
+  it("merges two Guest Carts into one Member signing in on both at once", async () => {
+    await db.user.create({
+      data: { id: "new-member", name: "Migs", email: "migs@example.com" },
+    });
+    await addLine(hoshi, latte("Oat milk", { quantity: 2 }));
+    await addLine(migs, latte("Oat milk", { quantity: 3 }));
+    await addLine(migs, latte("Whole milk"));
+    await Promise.all([
+      mergeGuestCart(hoshi, "new-member"),
+      mergeGuestCart(migs, "new-member"),
+    ]);
+    const cart = await getCart({ memberId: "new-member" });
+    expect(cart.lines.map((l) => l.quantity).sort((a, b) => a - b)).toEqual([
+      1, 5,
+    ]);
+    expect((await getCart(hoshi)).lines).toHaveLength(0);
+    expect((await getCart(migs)).lines).toHaveLength(0);
+  });
 });
 
 // Abandoned guest Carts were kept for ever (audit ops:9).

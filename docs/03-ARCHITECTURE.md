@@ -146,7 +146,7 @@ The site has two palettes, Day and Night ([ADR 0010](adr/0010-theme-follows-mani
 
 The Cart remembers what the Customer chose, never what it cost. The server works out prices fresh every time the Cart is shown, so a price change or a Sold Out item is always caught before checkout.
 
-- A Cart belongs to a Guest (a random id in an HTTP-only cookie, a small note the browser keeps and sends back, which page scripts cannot read) or a Member. Signing in merges the Guest Cart into the Member's. The merge locks the Guest Cart row first, so two requests signing in at once merge it once.
+- A Cart belongs to a Guest (a random id in an HTTP-only cookie, a small note the browser keeps and sends back, which page scripts cannot read) or a Member. Signing in merges the Guest Cart into the Member's. The merge locks the Guest Cart row first, so two requests signing in at once merge it once, then the Member's Cart row, so two browsers signing in as one Member at once take turns on it (T-11).
 - `priceChoices` (menu) validates the choice against the Menu Item's Option Groups (required groups present, min and max picks, no Sold Out or Hidden Option). It returns the Base Price (or today's Promo) plus the Price Deltas. The Cart stores choices, never prices.
 - `getCart` prices every Line on each read and returns Line totals and the Order total. `placeOrder` applies at most one Reward (one unit of the dearest drink at zero; its Options still charge their Price Delta). VAT is included in prices; the receipt shows the VAT part with one rounding rule ([ADR 0002](adr/0002-money-as-integer-centavos.md)).
 - A Line whose Menu Item became Sold Out or Hidden is flagged in the Cart and blocks checkout until removed.
