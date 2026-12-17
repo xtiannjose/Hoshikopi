@@ -9,6 +9,10 @@ const focusLost = () => {
   return !el || el === document.body || !el.checkVisibility();
 };
 
+/** Focus is already in the visible page: the person moved it there. */
+const focusInPage = () =>
+  !!document.activeElement?.closest("main")?.checkVisibility();
+
 /** Focus the visible page's h1, if it is there yet. */
 function focusHeading() {
   const main = [...document.querySelectorAll<HTMLElement>("main")].find((el) =>
@@ -44,10 +48,13 @@ export function FocusOnNavigate() {
   // pathname would take for the first load, leaving focus on <body> (T-10).
   const last = useRef<string | null>(null);
   useEffect(() => {
+    const late = last.current === null;
     last.current ??= loadedPath();
     if (last.current === pathname) return;
     last.current = pathname;
-    focusHeading();
+    // Hydrated after the navigation: the person may have tapped or tabbed
+    // into the new page meanwhile, and that focus stays.
+    if (!late || !focusInPage()) focusHeading();
     // The page may still be streaming in (Suspense): its heading may not be
     // there yet, or a loading heading that took focus is replaced by the
     // real one, which dropped focus to <body> (audit DC-20). For a few
