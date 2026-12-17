@@ -122,6 +122,21 @@ test("after a link, focus starts in the new page (a11y:3)", async ({
   expect(await focusInMainShows(page)).not.toBeNull();
 });
 
+test("a link followed before the page has hydrated still moves focus (a11y:3, T-10)", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "a keyboard user on desktop");
+  // A slow phone: at a quarter of the CPU, the link navigates before the
+  // part of the page that moves focus has hydrated (T-10).
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await page.goto("/menu");
+  await page.locator('main a[href^="/menu/item/"]').first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/menu\/item\//);
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+});
+
 test("a pressed button keeps focus, and a removed Cart line hands it on (a11y:5)", async ({
   page,
 }, testInfo) => {

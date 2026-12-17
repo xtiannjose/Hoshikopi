@@ -22,10 +22,13 @@ export default defineConfig({
   // A forgotten test.only would shrink a local run to one test and still
   // pass; Playwright never runs in CI to catch it (audit DC-43).
   forbidOnly: true,
-  // One retry on this computer: a test that passes the second time is
-  // reported as flaky, not hidden, and a single flake no longer stops every
-  // @cafe-wide test, which waits for phone and desktop (audit DC-44).
-  retries: process.env.CI ? 2 : 1,
+  // No retries (Playwright's default of 0): a test that fails once fails the
+  // run, and a flake is a bug with its own backlog row (docs/workflow/
+  // WORKFLOW.md section 2, rule 10; T-6, replacing audit DC-44's one retry).
+  // Two workers, not half the CPU threads: at four on the slower PC, Orders
+  // queued past their 5 s transaction (T-12) and the status poll ran late
+  // (T-10).
+  workers: 2,
   globalSetup: "./tests/e2e/time-guard.ts",
   use: {
     baseURL: BASE_URL,
