@@ -339,17 +339,18 @@ export async function mergeGuestCart(
     // A merge already running for this Guest Cart finishes first; this one
     // then finds the Guest Cart gone.
     if (!(await lockCart(guest, tx))) return;
+    // Two Guest Carts merging into one Member (two browsers signing in at
+    // once) take turns on the Member's Cart row too, so neither creates it
+    // twice nor moves a Line the other just moved (T-11). The Guest's Lines
+    // are read after that wait: a tap on them takes no Cart lock.
+    const member = { memberId };
+    await ensureCart(member, tx);
+    await lockCart(member, tx);
     const from = await tx.cart.findUnique({
       where: ownerWhere(guest),
       include: { lines: true },
     });
     if (!from) return;
-    // Two Guest Carts merging into one Member (two browsers signing in at
-    // once) take turns on the Member's Cart row too, so neither creates it
-    // twice nor moves a Line the other just moved (T-11).
-    const member = { memberId };
-    await ensureCart(member, tx);
-    await lockCart(member, tx);
     const to = await tx.cart.findUniqueOrThrow({
       where: { memberId },
       select: { id: true },
