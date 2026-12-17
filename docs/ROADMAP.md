@@ -5,7 +5,7 @@ The one status file: where the project stands, what is open in what order, and w
 ## Now (2026-12-17)
 
 - **Done:** everything planned is built and live at https://hoshikopi.vercel.app: the MVP, V1, the November audit and Phases 7 to 14 (`docs/archive/PLAN.md`). On 2026-12-08 the project took Hoshiflow, the owner's workflow kit; on 2026-12-16 the first monthly check and docs check under it ran (below).
-- **Next:** nothing in progress. Of the bugs the browser tests found without retries, T-13 (the Bar Screen missed a Sold Out mark) is fixed; T-11 (a Member's Cart race), T-12 (placing an Order gives up after 5 s) and T-8 (Node 26) wait for the owner's ask. New features stay on hold (owner).
+- **Next:** nothing in progress. Of the bugs the browser tests found without retries, T-13 (the Bar Screen missed a Sold Out mark) and T-12 (placing an Order gave up after 5 s) are fixed; T-11 (a Member's Cart race) and T-8 (Node 26) wait for the owner's ask. New features stay on hold (owner).
 - **Waiting on the owner:** whether to commit the block Next.js 16.5's `next dev` adds to `AGENTS.md`; ops:8, the seeded demo dates (the daily job also moves them forward since batch 10.18); rehearsing the demo out loud with `docs/DEMO-SCRIPT.md` and reading the case study's "How I worked" (batch 9.3's last check); on the live site, an Event or Post photo (12.3), longer Posts, and tasting notes and drink links in the Menu Items.
 - **On hold by the owner's choice:** real photos (2026-11-07), new features, and a PayMongo account (PayMongo paused sign-ups; ADR-0003, T-4).
 

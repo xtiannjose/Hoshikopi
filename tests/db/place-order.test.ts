@@ -546,3 +546,40 @@ describe("placeOrder: one Order per Cart (audit, 7.1)", () => {
     ).toEqual([{ drinks: 2 }]);
   });
 });
+
+// Prisma counts a transaction's time from its start, so an Order queued
+// behind others on its window's lock ran out of the default 5 s (T-12).
+describe("placeOrder in a rush (T-12)", () => {
+  it("places an Order that waited 6 s behind another on its window's lock", async () => {
+    const window = at("10:00");
+    await db.pickupWindowUsage.create({
+      data: {
+        windowStart: window,
+        serviceDay: new Date("2026-11-02"),
+        drinks: 0,
+        food: 0,
+      },
+    });
+    const hoshi = guest();
+    await addLatte(hoshi);
+    const order = await input(hoshi, {
+      pickup: { kind: "scheduled", windowStart: window },
+    });
+    let locked = () => {};
+    const holding = new Promise<void>((resolve) => (locked = resolve));
+    const other = db.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`SELECT 1 FROM pickup_window_usage WHERE window_start = ${window} FOR UPDATE`;
+        locked();
+        await new Promise((resolve) => setTimeout(resolve, 6_000));
+      },
+      { timeout: 20_000 }
+    );
+    await holding;
+    const started = performance.now();
+    const [placed] = await Promise.all([placeOrder(order), other]);
+
+    expect(performance.now() - started).toBeGreaterThan(5_000);
+    expect(placed).toMatchObject({ ok: true, windowStart: window });
+  }, 20_000);
+});
