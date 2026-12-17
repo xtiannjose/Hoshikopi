@@ -10,6 +10,11 @@ function createClient() {
   // so often that pages got slower.
   return new PrismaClient({
     adapter: new PrismaPg({ connectionString, connectionTimeoutMillis: 5_000 }),
+    // Prisma's default 5 s counts from a transaction's start, row-lock
+    // waits included: Orders queued on a Pickup Window's or the Order
+    // Code's lock, and the Cancels and Expiries that give room back on the
+    // same row, ran out of it in a rush (T-12).
+    transactionOptions: { timeout: 15_000 },
   });
 }
 
