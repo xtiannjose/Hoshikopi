@@ -13,6 +13,12 @@ updates:
       # Types follow the Node version the app runs on (26, ADR-0016).
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
+      # Prisma 8 drops `prisma generate` and better-auth 1.7 accepts Prisma
+      # up to 7, so a major moves only with a decision (T-14, ADR-0004).
+      - dependency-name: prisma
+        update-types: [version-update:semver-major]
+      - dependency-name: "@prisma/*"
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
