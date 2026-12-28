@@ -82,7 +82,7 @@ The owner works on two PCs, both with PowerShell and Git Bash, the project at `C
 
 | | Windows 11 Home Single Language (checked 2026-11-17) | Windows 10 Pro (checked 2026-11-07) |
 | --- | --- | --- |
-| Node, npm | 26.14.0, 11.21.3 (2026-12-28) | 24.19.0, 11.17.0; needs Node 26 ([ADR 0016](adr/0016-node-26.md)) |
+| Node, npm | 26.14.0, 11.21.3 (2026-12-28) | 26 (the owner, 2026-12-28; exact versions not recorded), [ADR 0016](adr/0016-node-26.md) |
 | Git | 2.55.0.windows.3 | not recorded |
 | Docker Desktop | 29.8.2 | 29.8.2 |
 | Chrome (Lighthouse uses it) | 157.0.8103.51 | 156.0.8078.80 |
