@@ -1,6 +1,6 @@
 # Decisions (ADRs)
 
-> **In plain words:** an ADR (architecture decision record) is a short note that records one important decision about how Hoshikopi is built, and why it was made. This folder holds all 15 of them. Read the table below to see every decision in one sentence, then open the note for the full reasoning.
+> **In plain words:** an ADR (architecture decision record) is a short note that records one important decision about how Hoshikopi is built, and why it was made. This folder holds all 16 of them. Read the table below to see every decision in one sentence, then open the note for the full reasoning.
 >
 > **Who should read it:** anyone who wants to know why the project works the way it does (the owner, a new developer, a reviewer), and anyone about to change something that an ADR covers.
 > **Last checked:** 2026-12-16.
@@ -18,7 +18,7 @@ Two rules from `docs/workflow/WORKFLOW.md` section 4, step 7 apply:
 
 An old ADR is a record of what was decided at the time. Never rewrite its Context, Decision or Consequences to hide history.
 
-## 2. The 15 decisions
+## 2. The 16 decisions
 
 The words used in the table (Pickup Window, Star, Bar Screen, Second Factor and so on) are defined in the [Glossary](../../GLOSSARY.md).
 
@@ -39,12 +39,13 @@ The words used in the table (Pickup Window, Star, Bar Screen, Second Factor and 
 | 0013 | [The Content-Security-Policy allows inline scripts so pages stay prerendered](0013-csp-allows-inline-scripts.md) | The security policy allows the site's own inline scripts, so pages can be prepared ahead of time and still work. |
 | 0014 | [The Staff Second Factor is checked by our guard, not Better Auth's plugin](0014-staff-second-factor-in-identity.md) | The site checks the Staff authenticator code itself, because the library's version does not fit email-link sign-in. |
 | 0015 | [Demo Mode: a visitor plays the barista on their own Order](0015-demo-mode-visitor-plays-the-barista.md) | On the live demo a visitor can move their own Order through the bar's steps, and the demo takes Orders all day. |
+| 0016 | [Hoshikopi runs on Node 26](0016-node-26.md) | The site, CI and both PCs run Node.js 26, the long-term support version Vercel now uses, before Node 24 reaches its end of life. |
 
-ADRs 0001 to 0010 were written in planning. ADRs 0011 to 0015 followed during the build.
+ADRs 0001 to 0010 were written in planning. ADRs 0011 to 0015 followed during the build, and ADR 0016 came after it.
 
 ## 3. How to add a new ADR
 
-1. **Pick the next number.** The last one is 0015, so the next is `0016`. Numbers are not reused.
+1. **Pick the next number.** The last one is 0016, so the next is `0017`. Numbers are not reused.
 2. **Name the file** `NNNN-short-name-in-lowercase.md` with hyphens, for example `0014-staff-second-factor-in-identity.md`. Put it in this folder.
 3. **Start with the header**, between lines of three dashes:
 

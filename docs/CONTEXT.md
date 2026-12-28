@@ -12,7 +12,7 @@ Hoshikopi is a concept cafe website and a portfolio project: the cafe as a place
 
 ## 2. Tech stack
 
-Next.js 16 with Cache Components, React 19, TypeScript, Tailwind CSS 4, Prisma on PostgreSQL (Docker on this computer, Neon when hosted, ADR-0004), Better Auth (email link, Google, a Staff Second Factor; ADR-0005, ADR-0014), zod at every input, Phosphor icons. Node 24 (`engines` in `package.json`). Native elements and CSS only: no component or animation library (ADR-0011). Why each library is there: `docs/08-TOOLING.md` section 4.
+Next.js 16 with Cache Components, React 19, TypeScript, Tailwind CSS 4, Prisma on PostgreSQL (Docker on this computer, Neon when hosted, ADR-0004), Better Auth (email link, Google, a Staff Second Factor; ADR-0005, ADR-0014), zod at every input, Phosphor icons. Node 26 (`engines` in `package.json`, ADR-0016). Native elements and CSS only: no component or animation library (ADR-0011). Why each library is there: `docs/08-TOOLING.md` section 4.
 
 ## 3. Environments and deployment
 

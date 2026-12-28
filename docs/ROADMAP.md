@@ -2,11 +2,11 @@
 
 The one status file: where the project stands, what is open in what order, and who acts. A finished row moves to `docs/archive/ROADMAP-DONE.md` in the pull request that finishes it (`docs/workflow/WORKFLOW.md` section 4, step 1). The build history, every phase and batch until 2026-12-08, is `docs/archive/PLAN.md`.
 
-## Now (2026-12-17)
+## Now (2026-12-28)
 
 - **Done:** everything planned is built and live at https://hoshikopi.vercel.app: the MVP, V1, the November audit and Phases 7 to 14 (`docs/archive/PLAN.md`). On 2026-12-08 the project took Hoshiflow, the owner's workflow kit; on 2026-12-16 the first monthly check and docs check under it ran (below).
-- **Next:** nothing in progress. The bugs the browser tests found without retries are fixed: T-13 (the Bar Screen missed a Sold Out mark), T-12 (placing an Order gave up after 5 s) and T-11 (two sign-ins of one Member raced on the Member's Cart). T-8 (Node 26) waits for the owner's ask. New features stay on hold (owner).
-- **Waiting on the owner:** whether to commit the block Next.js 16.5's `next dev` adds to `AGENTS.md`; ops:8, the seeded demo dates (the daily job also moves them forward since batch 10.18); rehearsing the demo out loud with `docs/DEMO-SCRIPT.md` and reading the case study's "How I worked" (batch 9.3's last check); on the live site, an Event or Post photo (12.3), longer Posts, and tasting notes and drink links in the Menu Items.
+- **Next:** nothing in progress. The bugs the browser tests found without retries are fixed: T-13 (the Bar Screen missed a Sold Out mark), T-12 (placing an Order gave up after 5 s) and T-11 (two sign-ins of one Member raced on the Member's Cart). The site, CI and the Windows 11 PC run Node 26 (T-8, ADR-0016). New features stay on hold (owner).
+- **Waiting on the owner:** Node 26 on the Windows 10 PC (`docs/08-TOOLING.md` section 5); whether to commit the block Next.js 16.5's `next dev` adds to `AGENTS.md`; ops:8, the seeded demo dates (the daily job also moves them forward since batch 10.18); rehearsing the demo out loud with `docs/DEMO-SCRIPT.md` and reading the case study's "How I worked" (batch 9.3's last check); on the live site, an Event or Post photo (12.3), longer Posts, and tasting notes and drink links in the Menu Items.
 - **On hold by the owner's choice:** real photos (2026-11-07), new features, and a PayMongo account (PayMongo paused sign-ups; ADR-0003, T-4).
 
 ## Always on
