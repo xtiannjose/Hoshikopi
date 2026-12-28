@@ -82,13 +82,14 @@ The owner works on two PCs, both with PowerShell and Git Bash, the project at `C
 
 | | Windows 11 Home Single Language (checked 2026-11-17) | Windows 10 Pro (checked 2026-11-07) |
 | --- | --- | --- |
-| Node, npm | 24.18.0, 11.16.0 | 24.19.0, 11.17.0 |
+| Node, npm | 26.14.0, 11.21.3 (2026-12-28) | 24.19.0, 11.17.0; needs Node 26 ([ADR 0016](adr/0016-node-26.md)) |
 | Git | 2.55.0.windows.3 | not recorded |
 | Docker Desktop | 29.8.2 | 29.8.2 |
 | Chrome (Lighthouse uses it) | 157.0.8103.51 | 156.0.8078.80 |
 | `gh` | 2.101.0, signed in (`gh auth status`, 2026-11-17) | 2.101, signed in |
 
-- The Windows 11 column was checked on 2026-11-17 with `node -v`, `npm -v`, `git --version`, `docker --version`, `gh --version` and `gh auth status`, and Chrome's file version. The Windows 10 column was not checked again.
+- The Windows 11 column was checked on 2026-11-17 with `node -v`, `npm -v`, `git --version`, `docker --version`, `gh --version` and `gh auth status`, and Chrome's file version; Node and npm again on 2026-12-28. The Windows 10 column was not checked again.
+- Node 26 on a PC: run the LTS installer (26.x) from https://nodejs.org/en/download, then open a new terminal; `node -v` prints `v26.` and more. On the Windows 11 PC, `C:\Program Files\nodejs` comes first in `PATH`, ahead of an older winget copy of Node 24.18.0.
 - Docker Desktop is installed but not always running; start it before database work. Playwright's Chromium is installed.
 - Each PC has its own `.env.local`, `.env.test` and local databases (git-ignored), so local data differs between them.
 - GitHub: `origin` is https://github.com/xtiannjose/Hoshikopi, the project's only copy. Push and open pull requests only when the user asks; the user merges them.

@@ -25,7 +25,7 @@ Install these programs first. The "Check" column is a command that prints the ve
 
 | Tool | What it is for | Version | Check |
 | --- | --- | --- | --- |
-| Node.js | Runs the site's code on your computer | 24, the version `engines` in `package.json` names and Vercel runs | `node -v` |
+| Node.js | Runs the site's code on your computer | 26, the version `engines` in `package.json` names and Vercel runs ([ADR 0016](adr/0016-node-26.md)) | `node -v` |
 | npm | Installs the libraries the site uses; comes with Node.js | 11 | `npm -v` (pnpm is not used) |
 | Git | Downloads the code and records changes | any recent | `git --version` |
 | Docker Desktop | Runs the local database inside a container (a small, isolated box on your computer) | any recent | `docker version` |
@@ -291,7 +291,7 @@ Until then, the rules above hold: previews are for build checks only.
    - You should see `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in the Vercel project's environment variables.
    - Neon Free has a monthly compute allowance. Once it is used, Neon suspends the database until the next month and every dynamic page fails. The compute sleeps only after some idle minutes, so anything that queries all day keeps it awake: an open Bar Screen does (close it after service), and the Order page stops asking 3 hours past its Pickup Time. Check the usage in the Neon console now and then.
 2. **Resend** (skipped until a domain exists, `docs/archive/PLAN.md` section 4): create an API key. Until a domain is verified, Resend's test sender delivers only to the Resend account's own address, so only that address would get sign-in emails. The seeded accounts use the Logs (step 5) and everyone else signs in with Google (step 7). Without a key, emails to real addresses on Vercel are dropped (their sign-in links never go to the logs).
-3. **Vercel**: import `xtiannjose/Hoshikopi` from GitHub. In **Project Settings**, set **Functions**, Function Region to Singapore (`sin1`), next to the database (the default, Washington `iad1`, adds a round trip to every query). Node.js 24.x comes from `package.json` (`"engines": { "node": "24.x" }`, audit ops:16), which Vercel follows over the **General**, Node.js Version setting. Then set these variables for Production and Preview (the database ones come from step 1):
+3. **Vercel**: import `xtiannjose/Hoshikopi` from GitHub. In **Project Settings**, set **Functions**, Function Region to Singapore (`sin1`), next to the database (the default, Washington `iad1`, adds a round trip to every query). Node.js 26.x comes from `package.json` (`"engines": { "node": "26.x" }`, [ADR 0016](adr/0016-node-26.md)), which Vercel follows over the **General**, Node.js Version setting. Then set these variables for Production and Preview (the database ones come from step 1):
 
    | Variable | Value |
    | --- | --- |

@@ -313,7 +313,7 @@ Every document, with a reading path for each kind of reader, is in the [docs map
 
 New to coding? Start with the coding words in the [docs map](README.md#4-coding-words-you-will-meet). Then read in this order:
 
-1. [docs/06-SETUP.md](06-SETUP.md): get it running. You need Node.js 24, npm, Git and Docker Desktop. The local database runs in Docker on port 5434. Every outside account is optional: each has a local stand-in, so the whole site runs with no sign-ups.
+1. [docs/06-SETUP.md](06-SETUP.md): get it running. You need Node.js 26, npm, Git and Docker Desktop. The local database runs in Docker on port 5434. Every outside account is optional: each has a local stand-in, so the whole site runs with no sign-ups.
 2. [docs/CONTEXT.md](CONTEXT.md), section 7: the rules the code cannot tell you (how the work is done: [docs/workflow/WORKFLOW.md](workflow/WORKFLOW.md)). For example:
    - money is whole centavos (PHP 165.00 is `16500`), so it never rounds wrong;
    - the server works out every price;
